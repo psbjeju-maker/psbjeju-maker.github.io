@@ -92,9 +92,10 @@ h2 em{font-style:normal;color:var(--pink)}
 .btn.yellow{background:#ffd36b;color:#14402f}
 
 /* 지난 행사 */
-.time{list-style:none;display:grid;gap:12px}
-.time li{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:14px 18px}
-.time .d{font-family:Paperlogy,sans-serif;color:var(--pink);font-size:18px}
+.years{display:grid;gap:34px}.yy{font-size:30px;color:var(--pink);margin-bottom:12px}
+.time{list-style:none;display:grid;gap:10px}
+.time li{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:14px 18px}
+.time .d{font-family:Paperlogy,sans-serif;color:var(--ink);font-size:17px}
 .time b{font-size:18px}
 .time span{display:block;color:var(--mute);font-size:15px}
 @media(max-width:560px){.time li{grid-template-columns:1fr;gap:2px}}
@@ -216,23 +217,38 @@ footer a{color:#fff}
 </div>
 
 <section id="past"><div class="wrap">
-  <h2 class="t">우리가 다 같이 <em>찢었던</em> 지난 행사</h2>
-  <p class="lead">2024년 첫 행사부터 지금까지.</p>
-  <ul class="time">
-    <li><span class="d">2026.12</span><div><b>산타왔수다</b><span>크리스마스 코스프레·랜플·퍼레이드, 이틀 내내</span></div></li>
-    <li><span class="d">2026 하반기</span><div><b>매장 피규어·굿즈 플리마켓</b><span>박서방 제주지점에서 여러 번 열었어요</span></div></li>
-    <li><span class="d">2026.10</span><div><b>할로윈 과수원피스 3회</b><span>12팀 · 380명, 과수원 하나가 통째로 보물섬</span></div></li>
-    <li><span class="d">2026.10</span><div><b>제65회 탐라문화제 부스</b><span>5일 동안 퀴즈·애니송 노래방·디지털 쿠지·랜플</span></div></li>
-    <li><span class="d">2026.06</span><div><b>메이커앤하비 페스티벌 3회</b><span>60팀 · 75부스 · 이틀 1,380명</span></div></li>
-    <li><span class="d">2026.06</span><div><b>문화예술축제</b><span>코스프레 부스</span></div></li>
-    <li><span class="d">2026.05</span><div><b>렛츠런파크</b><span>야외 코스프레·부스</span></div></li>
-    <li><span class="d">2025.12</span><div><b>메이커앤하비 페스티벌 2회</b><span>48팀 · 58부스 · 이틀 850명</span></div></li>
-    <li><span class="d">2025.11</span><div><b>과수원피스 2회</b><span>30팀 · 400명</span></div></li>
-    <li><span class="d">2025</span><div><b>메이커앤하비마켓</b><span>모형·창작 마켓, 여러 차례</span></div></li>
-    <li><span class="d">2025.05</span><div><b>청소년의달</b><span>플리마켓·코스프레</span></div></li>
-    <li><span class="d">2024.11</span><div><b>과수원피스 1회</b><span>13팀 · 250명</span></div></li>
-    <li><span class="d">2024.08</span><div><b>메이커앤하비 페스티벌 1회</b><span>36팀 · 42부스 · 하루 600명</span></div></li>
-  </ul>
+  <h2 class="t">지금까지 <em>한 행사</em></h2>
+  <p class="lead">2024년 첫 페스티벌부터 지금까지, 25번 넘게 판을 깔았어요.</p>
+  <div class="years">
+  <div class="year"><div class="yy t">2026</div><ul class="time">
+    <li><span class="d">12.12 - 13</span><div><b>산타왔수다</b><span>중문 컨벤션 제2센터 · 크리스마스 코스프레·무대·랜플·퍼레이드</span></div></li>
+    <li><span class="d">11.7 - 8</span><div><b>피규어·굿즈 플리마켓</b><span>박서방 제주지점</span></div></li>
+    <li><span class="d">10.31</span><div><b>할로윈 과수원피스</b><span>제3회 원피스 스탬피드 · 코스프레·플리마켓·황금 귤 보물찾기</span></div></li>
+    <li><span class="d">10.17 - 21</span><div><b>제65회 탐라문화제 부스</b><span>도채비의 보물찾기 · 제주 신화 여섯 신 · 디지털 쿠지</span></div></li>
+    <li><span class="d">9월</span><div><b>피규어·프라모델 플리마켓</b><span>9.5 - 6 피규어, 9.26 - 27 건프라</span></div></li>
+    <li><span class="d">7월</span><div><b>여름 피규어 플리마켓</b><span>매시간 피규어 무료 나눔</span></div></li>
+    <li><span class="d">6.6 - 7</span><div><b>메이커앤하비 페스티벌 3회</b><span>60팀 · 75부스 · 이틀 1,380명</span></div></li>
+    <li><span class="d">6월</span><div><b>코스프레 체험부스 · 프라모델 플리마켓</b><span>문화예술축제 코스프레 부스, 6.27 - 28 프라모델</span></div></li>
+    <li><span class="d">5월</span><div><b>렛츠런파크 반려견축제</b><span>피규어 플리마켓 X 코스프레 체험</span></div></li>
+    <li><span class="d">5월부터</span><div><b>오타쿠 북카페데이</b><span>매월 2주차</span></div></li>
+    <li><span class="d">3 - 5월</span><div><b>메이커앤하비 플리마켓</b><span>매주 토요일 · 만화책·굿즈·코스프레 용품·프라모델</span></div></li>
+  </ul></div>
+  <div class="year"><div class="yy t">2025</div><ul class="time">
+    <li><span class="d">12.6 - 7</span><div><b>메이커앤하비 페스티벌 2회</b><span>48팀 · 58부스 · 이틀 850명 · 모두의 노래·댄스 스테이지</span></div></li>
+    <li><span class="d">11.1</span><div><b>과수원피스</b><span>제2회 원피스 스탬피드 · 캡슐가챠 낚시</span></div></li>
+    <li><span class="d">10월</span><div><b>제64회 탐라문화제 부스</b><span>귀살대원 모집 코스프레</span></div></li>
+    <li><span class="d">7.12</span><div><b>이세계 플리마켓</b><span>메이커앤하비마켓 7월</span></div></li>
+    <li><span class="d">6.14</span><div><b>이세계 플리마켓</b><span>메이커앤하비마켓 6월 특별편 · 퀘스트 깨고 굿즈 득템</span></div></li>
+    <li><span class="d">5월</span><div><b>청소년의 달 기념행사</b><span>e스포츠 챌린지 · 게임 캐릭터 코스프레 대회</span></div></li>
+    <li><span class="d">4.12</span><div><b>메이커앤하비마켓</b><span>팹랩제주 · 박서방 낚시터</span></div></li>
+    <li><span class="d">3.8</span><div><b>메이커앤하비마켓</b><span>메이커마켓·애니굿즈마켓·체험부스</span></div></li>
+  </ul></div>
+  <div class="year"><div class="yy t">2024</div><ul class="time">
+    <li><span class="d">12.6 - 8</span><div><b>산타왔수다</b><span>제주국제컨벤션센터 · 크리스마스 선물전 참여</span></div></li>
+    <li><span class="d">11.3</span><div><b>과수원피스</b><span>제1회 원피스 스탬피드 · 감귤따기·코스어 포토타임</span></div></li>
+    <li><span class="d">8월</span><div><b>메이커앤하비 페스티벌 1회</b><span>36팀 · 42부스 · 하루 600명</span></div></li>
+  </ul></div>
+</div>
 </div></section>
 
 <div class="end"><div class="wrap box">
