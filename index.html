@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메이커앤하비 · 제주 코스프레·서브컬처 행사</title>
+<meta name="description" content="제주에서 코스프레, 랜덤플레이댄스, 피규어·굿즈 플리마켓, 2차 창작 행사를 여는 메이커앤하비입니다.">
+<meta property="og:title" content="메이커앤하비 · 제주에서 덕질하는 맛, 제대로 살려드림">
+<meta property="og:description" content="코스프레·랜플·플리마켓·2차 창작, 제주 서브컬처 행사팀">
+<meta property="og:image" content="img/fest26_324.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-8ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--bg:#fff4f8;--ink:#2b1a40;--mute:#6d5d80;--pink:#ff4d8d;--pink2:#ffd6e6;--lilac:#c9b8ff;--lilac2:#efe9ff;--sky:#bfe6ff;--yellow:#ffe36e;--line:#f3d3e1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.6;word-break:keep-all;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.t{font-family:Paperlogy,Pretendard,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+
+/* 상단 */
+header{position:sticky;top:0;z-index:20;background:var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header img{height:34px;width:auto}
+nav{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:99px}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.hot{background:var(--pink)}
+@media(max-width:640px){nav a:not(.hot){display:none}}
+
+/* 첫 화면 */
+.hero{padding:46px 0 30px}
+.hero .top{display:grid;grid-template-columns:1.25fr .75fr;align-items:end;gap:10px}
+.tag{display:inline-block;background:var(--lilac2);color:#5a3fc0;font-weight:800;font-size:15px;padding:6px 14px;border-radius:99px}
+.hero h1{font-size:clamp(38px,7.2vw,76px);margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{font-size:clamp(17px,2.2vw,21px);color:var(--mute);max-width:520px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:17px;padding:15px 24px;border-radius:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.mascot{justify-self:center;width:min(300px,100%)}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}.mascot{order:-1;width:170px;justify-self:end;margin:-20px 0 -40px}}
+
+.big{margin-top:30px}
+.big img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:26px;border:8px solid #fff;box-shadow:0 14px 30px rgba(43,26,64,.14)}
+
+/* 흐르는 띠 */
+.band{background:var(--pink);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;margin:46px 0 0}
+.band div{display:inline-block;animation:flow 26s linear infinite;font-size:20px}
+.band span{margin:0 18px}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+section{padding:80px 0 0}
+h2{font-size:clamp(30px,4.6vw,46px);margin-bottom:10px}
+h2 em{font-style:normal;color:var(--pink)}
+.lead{color:var(--mute);font-size:18px;margin-bottom:30px}
+
+/* 숫자 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.num{background:#fff;border-radius:22px;padding:24px 20px;text-align:center}
+.num b{display:block;font-family:Paperlogy,sans-serif;font-size:clamp(32px,5vw,50px);color:var(--ink);line-height:1.1}
+.num.last{background:var(--ink);color:#fff}.num.last b{color:var(--yellow)}
+.num small{display:block;font-size:15px;color:inherit;opacity:.75;margin-top:6px}
+.say{margin-top:16px;font-weight:800;font-size:19px;text-align:center}
+.say em{font-style:normal;color:var(--pink)}
+@media(max-width:600px){.nums{grid-template-columns:1fr}}
+
+/* 하는 것 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border-radius:22px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:16px 18px 20px}
+.card h3{font-size:21px;margin-bottom:4px}
+.card p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+/* 산타왔수다 */
+.santa{background:#14402f;color:#fff8ec;margin-top:80px;padding:64px 0 70px}
+.santa .tag{background:#ffd36b;color:#14402f}
+.santa h2{margin-top:14px}
+.santa h2 em{color:#ffd36b}
+.santa .lead{color:#cfe3d8}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;max-width:1080px;margin:0 auto}
+.strip img{flex:0 0 auto;width:min(300px,72vw);aspect-ratio:4/5;object-fit:cover;border-radius:18px;scroll-snap-align:center;cursor:zoom-in}
+.strip::-webkit-scrollbar{height:8px}.strip::-webkit-scrollbar-thumb{background:#3d7a60;border-radius:9px}
+.santa .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn.yellow{background:#ffd36b;color:#14402f}
+
+/* 지난 행사 */
+.time{list-style:none;display:grid;gap:12px}
+.time li{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:14px 18px}
+.time .d{font-family:Paperlogy,sans-serif;color:var(--pink);font-size:18px}
+.time b{font-size:18px}
+.time span{display:block;color:var(--mute);font-size:15px}
+.time img{width:96px;height:64px;object-fit:cover;border-radius:12px}
+@media(max-width:560px){.time li{grid-template-columns:1fr auto}.time .d{grid-column:1/-1;margin-bottom:-10px}}
+
+/* 마지막 */
+.end{margin:80px 0 0;background:var(--lilac2);padding:64px 0}
+.end .box{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.end .btns{display:flex;flex-direction:column;gap:10px;min-width:280px}
+@media(max-width:760px){.end .box{grid-template-columns:1fr}.end .btns{min-width:0}}
+footer{background:var(--ink);color:#e9e0f5;padding:34px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer img{height:30px;width:auto;margin-bottom:10px}
+footer a{color:#fff}
+
+/* 크게 보기 */
+#view{position:fixed;inset:0;z-index:40;background:rgba(20,12,30,.9);display:none;align-items:center;justify-content:center;padding:20px}
+#view.on{display:flex}
+#view img{max-height:90vh;width:auto;border-radius:14px}
+
+/* 팝업: 사진 보내주세요 */
+#pop{position:fixed;inset:0;z-index:50;background:rgba(20,12,30,.62);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px}
+#pop.on{display:flex}
+.pbox{position:relative;width:100%;max-width:420px;background:#14402f;color:#fff8ec;border-radius:24px;padding:26px 20px 18px;text-align:center;margin:auto}
+.pbox .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.pbox .ptag{font-weight:800;font-size:15px;color:#ffd36b}
+.pbox h3{font-size:clamp(24px,7vw,30px);margin:8px 0 6px}
+.pbox h3 em{font-style:normal;color:#ffd36b}
+.pbox .sub{font-size:15px;color:#d9eadf}
+.pbox .ru{width:96px;margin:10px auto -26px;position:relative;z-index:1}
+.pcard{position:relative;z-index:2;background:#fff8ec;color:#1d2b25;border-radius:16px;padding:16px 16px 12px;text-align:left}
+.pcard h4{font-size:17px;margin-bottom:4px}
+.pcard ul{list-style:none}
+.pcard li{padding:7px 0;border-top:1px solid #e3dccb;font-size:15px}
+.pcard p{margin-top:8px;font-weight:800;color:#b3262b;font-size:15px;text-align:center}
+.pbox .go{font-weight:800;margin:16px 0 10px}
+.pbtn{display:block;width:100%;text-decoration:none;border-radius:14px;padding:14px;margin-bottom:8px;font-weight:800;font-size:17px}
+.pbtn.insta{background:#d9363e;color:#fff}
+.pbtn.kakao{background:#fee500;color:#191600}
+.pbtn.mail{background:#fff8ec;color:#14402f}
+.pbox .past{font-size:14px;color:#cfe3d8;margin-top:6px}
+.pbox .small{font-size:12px;color:#a9c7b8;margin-top:10px;text-align:left}
+.pbox .bot{display:flex;justify-content:space-between;margin-top:12px;border-top:1px solid #2f6450;padding-top:10px}
+.pbox .bot button{background:none;border:0;color:#d9eadf;font-size:14px;cursor:pointer;font-family:inherit;padding:6px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="#top"><img src="img/logo.png" alt="Maker&amp;Hobby"></a>
+  <nav>
+    <a href="#do">뭐 해요?</a>
+    <a href="#santa">산타왔수다</a>
+    <a href="#past">지난 행사</a>
+    <a href="#" class="hot" data-pop>사진 보내기</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap top">
+  <div>
+    <span class="tag">제주 코스프레·서브컬처 행사팀</span>
+    <h1 class="t">제주에서 <em>덕질</em>하는 맛,<br>제대로 살려드림</h1>
+    <p>최애 코스프레하고 인생샷 건져가는 날. 혼자 덕질하기 심심했던 사람, 다 모여라.</p>
+    <div class="btns">
+      <a class="btn pink" href="https://www.instagram.com/psbjeju/" target="_blank" rel="noopener">다음 행사 소식 제일 먼저 받기</a>
+      <a class="btn line" href="#past">지난 행사 구경하기</a>
+    </div>
+  </div>
+  <img class="mascot" src="img/mascot.webp" alt="메이커앤하비 캐릭터">
+</div>
+<div class="wrap big"><img src="img/fest26_288.webp" alt="메이커앤하비 페스티벌 랜덤플레이댄스 현장"></div>
+</div>
+
+<div class="band t" aria-hidden="true"><div>
+<span>MAKER &amp; HOBBY FESTIVAL</span><span>산타왔수다</span><span>과수원피스</span><span>COS DAY</span><span>탐라문화제</span><span>랜덤플레이댄스</span>
+<span>MAKER &amp; HOBBY FESTIVAL</span><span>산타왔수다</span><span>과수원피스</span><span>COS DAY</span><span>탐라문화제</span><span>랜덤플레이댄스</span>
+</div></div>
+
+<section><div class="wrap">
+  <h2 class="t">사람 오냐고요? <em>옵니다</em></h2>
+  <p class="lead">메이커앤하비 페스티벌 방문객 수예요.</p>
+  <div class="nums">
+    <div class="num"><b>600명</b><small>1회 · 2024.08 · 하루</small></div>
+    <div class="num"><b>850명</b><small>2회 · 2025.12 · 이틀</small></div>
+    <div class="num last"><b>1,380명</b><small>3회 · 2026.06 · 이틀</small></div>
+  </div>
+  <p class="say">세 번 만에 <em>2.3배</em>, 부스도 42개에서 75개로 늘었어요</p>
+</div></section>
+
+<section id="do"><div class="wrap">
+  <h2 class="t">가면 <em>뭐 해요?</em></h2>
+  <p class="lead">구경만 하다 가면 아쉽잖아요. 직접 뛰는 게 진짜예요.</p>
+  <div class="grid">
+    <div class="card"><img src="img/fest25_036.webp" alt="코스프레 무대" loading="lazy"><div><h3 class="t">코스프레·무대</h3><p>폼 미친 코스어들이 한자리에. 무대도 서고 인생샷도 건져요.</p></div></div>
+    <div class="card"><img src="img/fest26_324.webp" alt="랜덤플레이댄스" loading="lazy"><div><h3 class="t">랜덤플레이댄스</h3><p>아는 노래 나오면 튀어나가는 거예요. 텐션 폭발 주의.</p></div></div>
+    <div class="card"><img src="img/fest26b_012.webp" alt="피규어 굿즈 플리마켓" loading="lazy"><div><h3 class="t">피규어·굿즈 플리마켓</h3><p>여기서만 건지는 영롱한 굿즈, 셀러 부스 수십 곳.</p></div></div>
+    <div class="card"><img src="img/fest24_092.webp" alt="피규어 전시" loading="lazy"><div><h3 class="t">전시·2차 창작</h3><p>피규어·건프라 작품 전시에 2차 창작 작가 부스까지.</p></div></div>
+    <div class="card"><img src="img/op26_004.webp" alt="과수원피스 보물찾기 참가자들" loading="lazy"><div><h3 class="t">과수원 보물찾기</h3><p>과수원 하나가 통째로 보물섬. 폰 레이더로 보물 찾기.</p></div></div>
+    <div class="card"><img src="img/game_w.webp" alt="귤 자르기 게임 화면" loading="lazy"><div><h3 class="t">폰으로 하는 게임</h3><p>귤 자르기 랭킹전, 골든벨. 실시간 순위 뜨면 다들 진심.</p></div></div>
+  </div>
+</div></section>
+
+<div class="santa" id="santa">
+  <div class="wrap">
+    <span class="tag">최근 행사 · 12.12 - 13</span>
+    <h2 class="t">산타왔수다, <em>이틀 내내 재밌었다</em></h2>
+    <p class="lead">옆으로 넘겨 보세요. 누르면 크게 보여요.</p>
+  </div>
+  <div class="strip">
+    <img src="img/santa01.webp" alt="산타왔수다 단체 사진" loading="lazy">
+    <img src="img/santa02.webp" alt="산타왔수다 단체 사진" loading="lazy">
+    <img src="img/santa03.webp" alt="코스프레 퍼레이드" loading="lazy">
+    <img src="img/santa04.webp" alt="코스프레 퍼레이드" loading="lazy">
+    <img src="img/santa05.webp" alt="무대 퍼포먼스" loading="lazy">
+    <img src="img/santa06.webp" alt="무대 퍼포먼스" loading="lazy">
+    <img src="img/santa07.webp" alt="무대 퍼포먼스" loading="lazy">
+    <img src="img/santa08.webp" alt="코스프레 행진" loading="lazy">
+    <img src="img/santa09.webp" alt="크리스마스 장식하기" loading="lazy">
+    <img src="img/santa10.webp" alt="랜덤 플레이 댄스" loading="lazy">
+    <img src="img/santa11.webp" alt="탈 코스프레" loading="lazy">
+    <img src="img/santa12.webp" alt="탈 코스프레" loading="lazy">
+  </div>
+  <div class="wrap btns">
+    <a href="#" class="btn yellow" data-pop>내 사진도 보내기</a>
+  </div>
+</div>
+
+<section id="past"><div class="wrap">
+  <h2 class="t">우리가 다 같이 <em>찢었던</em> 지난 행사</h2>
+  <p class="lead">2024년 첫 행사부터 지금까지.</p>
+  <ul class="time">
+    <li><span class="d">2026.12</span><div><b>산타왔수다</b><span>크리스마스 코스프레·랜플·퍼레이드, 이틀</span></div><img src="img/santa02.webp" alt="" loading="lazy"></li>
+    <li><span class="d">2026.11</span><div><b>COS DAY · 코스 골든벨</b><span>폰으로 푸는 골든벨, 귤 자르기 랭킹전</span></div><img src="img/cosday.webp" alt="" loading="lazy"></li>
+    <li><span class="d">2026.10</span><div><b>할로윈 과수원피스 3회</b><span>12팀 · 380명, 과수원 보물찾기</span></div><img src="img/op26_002.webp" alt="" loading="lazy"></li>
+    <li><span class="d">2026.10</span><div><b>제65회 탐라문화제 부스</b><span>5일간 퀴즈·노래방·디지털 쿠지·코스어 체험</span></div><img src="img/tamla_poster.webp" alt="" loading="lazy"></li>
+    <li><span class="d">2026.06</span><div><b>메이커앤하비 페스티벌 3회</b><span>60팀 · 75부스 · 이틀 1,380명</span></div><img src="img/fest26_288.webp" alt="" loading="lazy"></li>
+    <li><span class="d">2025.12</span><div><b>메이커앤하비 페스티벌 2회</b><span>48팀 · 58부스 · 이틀 850명</span></div><img src="img/fest25_036.webp" alt="" loading="lazy"></li>
+    <li><span class="d">2025.11</span><div><b>과수원피스 2회</b><span>30팀 · 400명</span></div><img src="img/op25_003.webp" alt="" loading="lazy"></li>
+    <li><span class="d">2024.08</span><div><b>메이커앤하비 페스티벌 1회</b><span>36팀 · 42부스 · 하루 600명</span></div><img src="img/fest24_048.webp" alt="" loading="lazy"></li>
+  </ul>
+</div></section>
+
+<div class="end"><div class="wrap box">
+  <div>
+    <h2 class="t">다음 판, <em>같이 뛰어요</em></h2>
+    <p class="lead" style="margin:0">혼자면 어때요, 행사장에서 만나면 다 친구인데. 다음 회차에서 기다릴게요.</p>
+  </div>
+  <div class="btns">
+    <a class="btn pink" href="https://www.instagram.com/psbjeju/" target="_blank" rel="noopener">인스타 팔로우하고 소식 받기</a>
+    <a class="btn ink" href="https://x.com/psbjeju" target="_blank" rel="noopener">X에서 소식 받기</a>
+    <a class="btn line" href="mailto:Makernhobby@gmail.com">부스·협업 문의 메일</a>
+  </div>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <img src="img/logo.png" alt="Maker&amp;Hobby">
+    <div>제주 코스프레·서브컬처 행사팀 메이커앤하비</div>
+    <div>운영 거점: 박서방 제주지점 · 제주시 노형동 월랑로 59, 4층</div>
+  </div>
+  <div>
+    <div>인스타·X <a href="https://www.instagram.com/psbjeju/" target="_blank" rel="noopener">@psbjeju</a></div>
+    <div>메일 <a href="mailto:Makernhobby@gmail.com">Makernhobby@gmail.com</a></div>
+    <div>매장 064-742-0083</div>
+  </div>
+</div></footer>
+
+<div id="view"><img alt=""></div>
+
+<div id="pop" role="dialog" aria-modal="true" aria-label="사진 보내주세요">
+  <div class="pbox">
+    <button class="x" type="button" data-close aria-label="닫기">×</button>
+    <div class="ptag">산타왔수다 다녀온 사람 손!</div>
+    <h3 class="t">인스타에 <em>같이 자랑</em>해요<br>사진 보내주세요</h3>
+    <p class="sub">보내주신 사진, 인스타에 예쁘게 소개할게요</p>
+    <img class="ru" src="img/rudolph.png" alt="">
+    <div class="pcard">
+      <h4>갤러리에만 두면 유죄</h4>
+      <ul>
+        <li>폼 미친 코스프레 인생샷</li>
+        <li>친구들이랑 뛴 오프 인증샷</li>
+        <li>텐션 폭발한 무대·랜플 현장</li>
+        <li>현장에서 건진 영롱한 굿즈샷</li>
+      </ul>
+      <p>예쁘게 꾸민 사진도, B컷도 대환영!</p>
+    </div>
+    <div class="go">아래 버튼으로 편하게 툭 던져주세요</div>
+    <a class="pbtn insta" href="https://ig.me/m/psbjeju" target="_blank" rel="noopener">인스타 DM으로 보내기</a>
+    <a class="pbtn kakao" href="https://open.kakao.com/o/sIYvpLqb" target="_blank" rel="noopener">오픈 카톡으로 보내기</a>
+    <a class="pbtn mail" href="mailto:Makernhobby@gmail.com?subject=%EC%82%B0%ED%83%80%EC%99%94%EC%88%98%EB%8B%A4%20%EC%82%AC%EC%A7%84">메일로 보내기</a>
+    <p class="past">지난 행사 사진도 같이 풀어주세요<br>과수원피스 · 6월 메이커앤하비 · 탐라문화제</p>
+    <p class="small">보내주신 사진은 인스타와 다음 행사 홍보에 쓰여요. 함께 찍힌 다른 분 얼굴은 가리고 올립니다.</p>
+    <div class="bot"><button type="button" data-today>오늘 그만 보기</button><button type="button" data-close>닫기</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var pop=document.getElementById('pop'),KEY='mh_pop_hide',today=new Date().toISOString().slice(0,10);
+  function open(e){if(e)e.preventDefault();pop.classList.add('on');document.body.style.overflow='hidden'}
+  function close(){pop.classList.remove('on');document.body.style.overflow=''}
+  document.querySelectorAll('[data-pop]').forEach(function(a){a.addEventListener('click',open)});
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close)});
+  document.querySelector('[data-today]').addEventListener('click',function(){try{localStorage.setItem(KEY,today)}catch(e){}close()});
+  pop.addEventListener('click',function(e){if(e.target===pop)close()});
+  var hide=null;try{hide=localStorage.getItem(KEY)}catch(e){}
+  if(hide!==today)setTimeout(open,600);
+  var v=document.getElementById('view'),vi=v.querySelector('img');
+  document.querySelectorAll('.strip img').forEach(function(i){i.addEventListener('click',function(){vi.src=i.src;v.classList.add('on')})});
+  v.addEventListener('click',function(){v.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();v.classList.remove('on')}});
+})();
+</script>
+</body>
+</html>
