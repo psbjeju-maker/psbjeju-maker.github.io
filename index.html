@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -139,10 +139,39 @@ footer a{color:#fff}
 .pbox .small{font-size:12px;color:#a9c7b8;margin-top:10px;text-align:left}
 .pbox .bot{display:flex;justify-content:space-between;margin-top:12px;border-top:1px solid #2f6450;padding-top:10px}
 .pbox .bot button{background:none;border:0;color:#d9eadf;font-size:14px;cursor:pointer;font-family:inherit;padding:6px}
+
+/* 스크롤 반응 */
+#bar{position:fixed;left:0;top:0;height:4px;width:0;background:var(--pink);z-index:60}
+header{transition:box-shadow .3s}
+header.sm{box-shadow:0 6px 18px rgba(43,26,64,.25)}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
+.js .rv.l{transform:translateX(-40px)}
+.js .rv.r{transform:translateX(60px)}
+.js .rv.pop{transform:scale(.86)}
+.js .rv.in{opacity:1;transform:none}
+h2 em{background:linear-gradient(var(--pink2),var(--pink2)) no-repeat 0 88%/0 32%;transition:background-size .8s ease .35s}
+.santa h2 em{background-image:linear-gradient(#2f6450,#2f6450)}
+h2.in em,h2:not(.rv) em{background-size:100% 32%}
+.js .hero h1 .ln{display:block;opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.2,.75,.25,1) forwards}
+.js .hero h1 .ln:nth-child(2){animation-delay:.15s}
+.js .hero .tag,.js .hero p,.js .hero .btns{opacity:0;animation:up .8s ease forwards}
+.js .hero .tag{animation-delay:.05s}.js .hero p{animation-delay:.35s}.js .hero .btns{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.mascot{animation:bob 3.6s ease-in-out infinite;will-change:transform}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.big img{transform:scale(var(--s,1));transition:transform .1s linear}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 26px rgba(43,26,64,.12)}
+.card img{transition:transform .5s ease}.card:hover img{transform:scale(1.05)}
+.card{position:relative}
+.btn{transition:transform .2s ease}.btn:hover{transform:translateY(-2px)}
+.time li{transition:transform .2s ease}.time li:hover{transform:translateX(6px)}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .hero h1 .ln,.js .hero .tag,.js .hero p,.js .hero .btns{opacity:1!important;transform:none!important;animation:none!important}.mascot{animation:none}.big img{transform:none}}
 </style>
 </head>
 <body>
 
+<div id="bar"></div>
 <header><div class="wrap">
   <a href="#top"><img src="img/logo.png" alt="Maker&amp;Hobby"></a>
   <nav>
@@ -157,7 +186,7 @@ footer a{color:#fff}
 <div class="hero"><div class="wrap top">
   <div>
     <span class="tag">제주 코스프레·서브컬처 행사팀</span>
-    <h1 class="t">제주에서 <em>덕질</em>하는 맛,<br>제대로 살려드림</h1>
+    <h1 class="t"><span class="ln">제주에서 <em>덕질</em>하는 맛,</span><span class="ln">제대로 살려드림</span></h1>
     <p>최애 코스프레하고 인생샷 건져가는 날. 혼자 덕질하기 심심했던 사람, 다 모여라.</p>
     <div class="btns">
       <a class="btn pink" href="https://www.instagram.com/psbjeju/" target="_blank" rel="noopener">다음 행사 소식 제일 먼저 받기</a>
@@ -306,6 +335,25 @@ footer a{color:#fff}
   </div>
 </div>
 
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tag(sel,cls,step){document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('rv');if(cls)el.classList.add(cls);var k=step?Array.prototype.indexOf.call(el.parentNode.children,el):0;el.style.setProperty('--d',(k*(step||0))+'s')})}
+  tag('main h2');tag('main .lead');tag('.say','pop');tag('.big','pop');
+  tag('.num','pop',.12);tag('.card',null,.08);tag('.yy','l');tag('.time li',null,.05);
+  tag('.strip img','r',.08);tag('.end .btns a','r',.1);tag('.santa .btns','pop');
+  var nums=[].slice.call(document.querySelectorAll('.num b'));
+  function count(b){var t=b.textContent,n=parseInt(t.replace(/[^0-9]/g,''),10),suf=t.replace(/[0-9,]/g,''),st=null;
+    if(reduce||!n)return;function f(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/1200),e=1-Math.pow(1-p,3);b.textContent=Math.round(n*e).toLocaleString('ko-KR')+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var b=e.target.querySelector&&e.target.querySelector('b');if(e.target.classList.contains('num')&&b)count(b);io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var bar=document.getElementById('bar'),hd=document.querySelector('header'),big=document.querySelector('.big img'),m=document.querySelector('.mascot'),tick=false;
+  function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?y/h*100:0)+'%';hd.classList.toggle('sm',y>10);
+    if(!reduce){if(big){var r=big.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));big.style.setProperty('--s',(.94+Math.min(p*2,1)*.06).toFixed(3))}
+    if(m)m.style.transform='translateY('+Math.min(y*.25,120)+'px)'}tick=false}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+})();
+</script>
 <script>
 (function(){
   var pop=document.getElementById('pop'),KEY='mh_pop_hide',today=new Date().toISOString().slice(0,10);
