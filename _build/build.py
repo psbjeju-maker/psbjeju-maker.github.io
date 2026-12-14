@@ -176,10 +176,10 @@ SNS = f'''<div class="sns" data-rv="kids">
 deck_imgs = [("fest26b_039.webp", "페스티벌 2026"), ("santa02.webp", "산타왔수다 2026"), ("tamla_019.webp", "탐라문화제 랜플"), ("fest25_036.webp", "페스티벌 2025 무대"), ("op26_002.webp", "할로윈 과수원피스")]
 deck = "".join(f'<figure class="cd"><img src="img/{f}" alt="{e(c)}"{"" if i == 0 else " loading=lazy"}><figcaption>{e(c)}</figcaption></figure>' for i, (f, c) in enumerate(deck_imgs))
 dots = "".join("<i></i>" for _ in deck_imgs)
-series = [("festival-2026", "fest26b_039.webp", "매년 여는 메인 축제", "메이커앤하비 페스티벌", "무대·랜플·플리마켓·전시까지 한 번에"),
-          ("orchard-2026", "op26_002.webp", "과수원이 보물섬으로", "과수원피스", "폰 레이더로 황금 귤 보물찾기"),
-          ("santa-2026", "santa02.webp", "크리스마스 코스프레", "산타왔수다", "퍼레이드·무대·랜플, 이틀 내내"),
-          ("tamna-2026", "tamla_019.webp", "제주 신화 코스프레", "탐라문화제 부스", "여섯 신 찾고 디지털 쿠지까지")]
+series = [("festival-2026", "fest26b_039.webp", "매년 여는 메인 축제", "메이커앤하비 페스티벌", "무대도 보고, 랜플도 뛰고, 플리마켓도 구경하고"),
+          ("orchard-2026", "op26_002.webp", "과수원이 보물섬으로", "과수원피스", "귤밭에서 폰 레이더 켜고 황금 귤 찾기"),
+          ("santa-2026", "santa02.webp", "크리스마스 코스프레", "산타왔수다", "산타도 오고 코스어도 오고, 이틀 내내 무대랑 랜플"),
+          ("tamna-2026", "tamla_019.webp", "제주 신화 코스프레", "탐라문화제 부스", "제주 신화 여섯 신을 코스어로 찾고, 디지털 쿠지까지")]
 rail = "".join(f'<a class="sr" href="events/{s}.html"><img src="img/{i}" alt="" loading="lazy"><div class="in"><div class="n">{e(n)}</div><h3 class="t">{e(t)}</h3><p>{e(p)}</p></div></a>' for s, i, n, t, p in series)
 recent = "".join(ev_card(v) for v in EVENTS[:6])
 marq = "".join(f"<b class=t>{x}</b>" for x in ["MAKER &amp; HOBBY FESTIVAL", "산타왔수다", "과수원피스", "탐라문화제", "메이커앤하비마켓", "랜덤플레이댄스", "코스프레"] * 2)
@@ -188,8 +188,8 @@ home = f'''
 <section class="hero"><div class="wrap">
   <div>
     <span class="eyebrow up" style="--d:.05s">제주 코스프레·서브컬처 행사팀</span>
-    <h1 class="t"><span class="ln up" style="--d:.12s">제주에서 <em class="hl">덕질</em>하는 맛,</span><span class="ln up" style="--d:.24s">제대로 살려드림</span></h1>
-    <p class="lead up" style="--d:.38s">코스프레, 랜덤플레이댄스, 피규어 플리마켓까지. 혼자 덕질하기 심심했던 사람, 다 모여라.</p>
+    <h1 class="t"><span class="ln up" style="--d:.12s">제주에서 <em class="hl">덕질</em>할 사람,</span><span class="ln up" style="--d:.24s">여기 모여</span></h1>
+    <p class="lead up" style="--d:.38s">코스프레부터 랜플, 피규어 플리마켓까지.<br>좋아하는 거 같이 즐겨요.</p>
     <div class="acts up" style="--d:.5s"><a class="btn pk" href="events.html">행사 보러 가기</a><a class="btn ln" href="join.html">참여·부스 신청</a></div>
   </div>
   <div class="deck" aria-label="행사 사진, 누르거나 넘기면 다음 사진">{deck}<div class="dots">{dots}</div><img class="mascot" src="img/mascot.webp" alt=""></div>
@@ -200,7 +200,7 @@ home = f'''
 <section class="sec tight"><div class="wrap">
   <div class="next" data-rv>
     <div class="badge">NEXT<b>2027</b></div>
-    <div><h3 class="t">다음 판 준비 중이에요</h3><p>일정이 나오면 메이커앤하비 인스타에 제일 먼저 올려요.</p></div>
+    <div><h3 class="t">다음 행사 준비 중</h3><p>일정 나오면 메이커앤하비 인스타에 제일 먼저 올려요.</p></div>
     <a class="btn pk" href="{MH_IG}" target="_blank" rel="noopener">알림 받으러 가기</a>
   </div>
 </div></section>
@@ -215,12 +215,12 @@ home = f'''
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head-row" data-rv><div><span class="eyebrow">SIGNATURE</span><h2 class="h2 t">우리 행사, <em class="hl">이런 거</em> 해요</h2><p class="sub">매번 새로운 판을 깔아요. 옆으로 넘겨 보세요.</p></div><a class="more" href="events.html">전체 행사</a></div>
+  <div class="head-row" data-rv><div><span class="eyebrow">SIGNATURE</span><h2 class="h2 t">우리가 <em class="hl">벌인 일들</em></h2><p class="sub">옆으로 넘겨 보세요.</p></div><a class="more" href="events.html">전체 행사</a></div>
   <div class="rail" data-rv="kids">{rail}</div>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
-  <div class="head-row" data-rv><div><span class="eyebrow">NUMBERS</span><h2 class="h2 t">사람 오냐고요? <em class="hl">옵니다</em></h2></div></div>
+  <div class="head-row" data-rv><div><span class="eyebrow">NUMBERS</span><h2 class="h2 t">얼마나 <em class="hl">놀러 왔냐면</em></h2></div></div>
   <div class="stats" data-rv="kids">
     <div class="st"><b data-n="600" data-s="명">600명</b><span>페스티벌 1회 · 하루</span></div>
     <div class="st"><b data-n="850" data-s="명">850명</b><span>페스티벌 2회 · 이틀</span></div>
@@ -230,12 +230,12 @@ home = f'''
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head-row" data-rv><div><span class="eyebrow">RECENT</span><h2 class="h2 t">최근 <em class="hl">행사</em></h2></div><a class="more" href="events.html">더 보기</a></div>
+  <div class="head-row" data-rv><div><span class="eyebrow">RECENT</span><h2 class="h2 t">최근엔 이렇게 <em class="hl">놀았어요</em></h2></div><a class="more" href="events.html">더 보기</a></div>
   <div class="grid" data-rv="kids">{recent}</div>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
-  <div class="head-row" data-rv><div><span class="eyebrow">FOLLOW</span><h2 class="h2 t">소식은 <em class="hl">여기서</em></h2><p class="sub">행사 소식은 메이커앤하비, 매장·굿즈 소식은 박서방 제주지점이에요.</p></div></div>
+  <div class="head-row" data-rv><div><span class="eyebrow">FOLLOW</span><h2 class="h2 t">소식은 <em class="hl">여기서</em> 챙겨봐</h2><p class="sub">행사 소식은 메이커앤하비, 매장·굿즈 소식은 박서방 제주지점이에요.</p></div></div>
   {SNS}
 </div></section>
 '''
@@ -263,8 +263,8 @@ gal = "".join(f'<figure class="gi" data-cat="{c}" data-full="img/{f}" data-cap="
 gallery_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 갤러리</div>
-  <h1 class="t">그날의 <em class="hl">현장</em></h1>
-  <p class="sub">사진을 누르면 크게 볼 수 있어요. 함께 찍힌 분들 얼굴은 가려서 올려요.</p>
+  <h1 class="t">현장 <em class="hl">사진첩</em></h1>
+  <p class="sub">구경하다가 아는 사람 발견할지도? 누르면 크게 보여요.</p>
 </div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">
   <div class="filters" data-for="#gal">{gflt}</div>
@@ -278,8 +278,8 @@ gallery_pg = f'''
 join_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 참여하기</div>
-  <h1 class="t">같이 <em class="hl">판 깔아요</em></h1>
-  <p class="sub">셀러, 작가, 코스어, 무대 참가자, 협업 파트너 모두 환영해요. 모집 공지는 메이커앤하비 인스타에 올라와요.</p>
+  <h1 class="t">구경만 하기 <em class="hl">아쉽다면?</em></h1>
+  <p class="sub">부스, 코스프레, 무대, 협업까지 여기서 신청해요. 모집 공지는 메이커앤하비 인스타에 올라와요.</p>
 </div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">
   <div class="joins" data-rv="kids">
@@ -305,7 +305,7 @@ tl = "".join(f'<li><small>{e(v["date"])}</small><b>{e(v["title"])}</b><span>{e(v
 about_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 소개</div>
-  <h1 class="t">팬이 모이고,<br>만든 사람이 서는 <em class="hl">자리</em></h1>
+  <h1 class="t">좋아하는 거<br>같이 하려고 <em class="hl">모였어요</em></h1>
 </div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap about">
   <div class="ph" data-rv><img src="img/fest26b_039.webp" alt="메이커앤하비 페스티벌 포토존"></div>
@@ -355,7 +355,7 @@ def detail(v, i):
   <div class="facts" data-rv="kids"><div class="fact"><small>언제</small><b>{e(v["date"])}</b></div><div class="fact"><small>어디서</small><b>{e(v["place"])}</b></div><div class="fact"><small>규모</small><b>{e(v["scale"])}</b></div></div>
   <div class="dt-body">
     <div class="txt" data-rv><p>{e(v["lead"])}</p><ul class="pts">{pts}</ul>{ph}</div>
-    <aside class="side" data-rv><h3 class="t">다음 판도 같이 가요</h3><p>다음 행사 소식은 메이커앤하비 인스타에 제일 먼저 올라와요.</p>
+    <aside class="side" data-rv><h3 class="t">다음 행사도 같이 가자</h3><p>다음 행사 소식은 메이커앤하비 인스타에 제일 먼저 올라와요.</p>
       <a class="btn pk" href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타</a><a class="btn ln" href="#" data-pop>이 행사 사진 보내기</a></aside>
   </div>
   {pager}
