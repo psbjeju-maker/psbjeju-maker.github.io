@@ -329,3 +329,18 @@ em{font-style:normal}
 
 .jc .chips{display:flex;gap:6px;flex-wrap:wrap}.jc .chips .chip{align-self:flex-start}
 .chip.wait{background:#fff3c4;color:#8a5a00}
+
+/* 모집 상태 */
+.recruit{margin-top:14px;background:var(--ink);color:#fff;border-radius:var(--r);padding:34px 30px;position:relative;overflow:hidden}
+.recruit .rlabel{display:inline-block;font-family:Paperlogy,sans-serif;font-size:13px;letter-spacing:.12em;color:var(--yellow)}
+.recruit h2{font-size:clamp(44px,9vw,84px);line-height:1;margin:10px 0 14px;letter-spacing:-.04em}
+.recruit h2 em{color:var(--yellow);font-style:normal}
+.recruit p{color:rgba(255,255,255,.78);font-size:16px}
+.recruit.on{background:var(--pink)}
+.recruit.on .rlabel{color:#fff;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:99px}
+.recruit.on p{color:#fff}
+.recruit .btn.big{margin-top:18px;background:#fff;color:var(--pink);font-size:20px;padding:16px 30px}
+.chip.open{background:var(--pink);color:#fff}
+.jc .ask{margin-top:auto;padding-top:16px;font-size:13px;color:#8b7f99}
+.jc .ask a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.recruit{padding:26px 22px}.recruit p{font-size:14px}}

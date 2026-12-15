@@ -289,26 +289,36 @@ gallery_pg = f'''
 '''
 
 # ---------- 참여하기 ----------
+# 모집을 열 때 RECRUIT에 값을 넣으면 "지금 모집 중"으로 크게 바뀐다. None이면 "지금은 모집 전".
+# 예: RECRUIT = dict(event="메이커앤하비 페스티벌 4회", until="2027.05.10까지", link="https://forms.gle/...", what="셀러·작가, 무대, 코스어")
+RECRUIT = None
+_ask = f'<p class="ask">문의는 <a href="{DM}" target="_blank" rel="noopener">인스타 DM</a> · <a href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡</a>으로 받아요</p>'
+if RECRUIT:
+    _big = f'''<div class="recruit on" data-rv><span class="rlabel">지금 모집 중</span>
+    <h2 class="t">{e(RECRUIT["event"])}</h2><p>{e(RECRUIT["what"])} 모집 · {e(RECRUIT["until"])}</p>
+    <a class="btn pk big" href="{RECRUIT["link"]}" target="_blank" rel="noopener">지금 신청하기</a></div>'''
+    _chip = '<span class="chip open">모집 중</span>'
+else:
+    _big = '''<div class="recruit" data-rv><span class="rlabel">NOW</span>
+    <h2 class="t">지금은 <em>모집 전</em></h2><p>모집이 열리면 박서방 제주지점·메이커앤하비 인스타에 크게 공지할게요.</p></div>'''
+    _chip = '<span class="chip wait">모집 전</span>'
+def _jc(tag, title, desc, items, chip=True, ask=None):
+    li = "".join(f"<li>{x}</li>" for x in items)
+    return f'''<div class="jc"><div class="chips"><span class="chip tag">{tag}</span>{_chip if chip else ""}</div><h3 class="t">{title}</h3><p>{desc}</p>
+      <ul>{li}</ul>{ask or _ask}</div>'''
 join_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 참여하기</div>
-  <h1 class="t">구경만 하기 <em class="hl">아쉽다면?</em></h1>
-  <p class="sub">행사 때마다 이런 분들을 모집해요. <b>지금은 모집 기간이 아니에요.</b> 모집이 열리면 박서방 제주지점·메이커앤하비 인스타에 공지할게요. 궁금한 건 DM이나 오픈 카톡으로 편하게 물어봐 주세요.</p>
+  {_big}
+  <h1 class="t" style="margin-top:34px">행사 때 <em class="hl">이런 분들</em>을 모아요</h1>
 </div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">
   <div class="joins" data-rv="kids">
-    <div class="jc"><div class="chips"><span class="chip tag">셀러·작가</span><span class="chip wait">지금은 모집 전</span></div><h3 class="t">부스 참가</h3><p>피규어·굿즈 플리마켓, 2차 창작, 전시, 체험 부스를 모아요.</p>
-      <ul><li>피규어·굿즈 플리마켓 셀러</li><li>2차 창작 일러스트·굿즈 작가</li><li>피규어·건프라·디오라마 전시</li><li>체험 부스</li></ul>
-      <div class="row"><a class="btn pk" href="{DM}" target="_blank" rel="noopener">인스타 DM 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
-    <div class="jc"><div class="chips"><span class="chip tag">무대·랜플</span><span class="chip wait">지금은 모집 전</span></div><h3 class="t">무대 참가</h3><p>노래·댄스 무대와 랜덤플레이댄스 신청곡을 받아요.</p>
-      <ul><li>노래·댄스 무대 참가자</li><li>랜덤플레이댄스 신청곡</li><li>코스프레 퍼레이드</li></ul>
-      <div class="row"><a class="btn pk" href="{DM}" target="_blank" rel="noopener">인스타 DM 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
-    <div class="jc"><div class="chips"><span class="chip tag">코스어</span><span class="chip wait">지금은 모집 전</span></div><h3 class="t">코스어로 함께하기</h3><p>행사마다 코스어 출석표를 받고, 촬영·무대·이벤트에 함께할 코스어를 모아요.</p>
-      <ul><li>코스어 출석표 참여</li><li>행사 이벤트 요원·캐스팅</li></ul>
-      <div class="row"><a class="btn pk" href="{DM}" target="_blank" rel="noopener">인스타 DM 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
-    <div class="jc"><span class="chip tag">협업·제휴</span><h3 class="t">행사 협업</h3><p>축제 안에 코스프레·퀴즈·노래방·디지털 쿠지 부스를 통째로 운영하고, 셀러와 작가를 연결해요.</p>
-      <ul><li>공동 부스·콘텐츠 운영</li><li>IP·브랜드 제휴 (쿠지·한정 굿즈·포토존)</li><li>지역 축제 연계</li></ul>
-      <div class="row"><a class="btn dk" href="mailto:{MAIL}?subject=%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
+    {_jc("셀러·작가", "부스 참가", "피규어·굿즈 플리마켓, 2차 창작, 전시, 체험 부스를 모아요.", ["피규어·굿즈 플리마켓 셀러", "2차 창작 일러스트·굿즈 작가", "피규어·건프라·디오라마 전시", "체험 부스"])}
+    {_jc("무대·랜플", "무대 참가", "노래·댄스 무대와 랜덤플레이댄스 신청곡을 받아요.", ["노래·댄스 무대 참가자", "랜덤플레이댄스 신청곡", "코스프레 퍼레이드"])}
+    {_jc("코스어", "코스어로 함께하기", "행사마다 코스어 출석표를 받고, 촬영·무대·이벤트에 함께할 코스어를 모아요.", ["코스어 출석표 참여", "행사 이벤트 요원·캐스팅"])}
+    {_jc("협업·제휴", "행사 협업", "축제 안에 코스프레·퀴즈·노래방·디지털 쿠지 부스를 통째로 운영하고, 셀러와 작가를 연결해요.", ["공동 부스·콘텐츠 운영", "IP·브랜드 제휴 (쿠지·한정 굿즈·포토존)", "지역 축제 연계"], chip=False,
+         ask=f'<p class="ask">협업 문의는 <a href="mailto:{MAIL}?subject=%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">메일</a> · <a href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡</a>으로 받아요</p>')}
   </div>
   <div class="next" style="margin-top:22px" data-rv><div class="badge">PHOTO<b>DM</b></div><div><h3 class="t">행사 사진 보내기</h3><p>찍은 사진을 보내 주시면 인스타에 소개해요.</p></div><a class="btn pk" href="#" data-pop>사진 보내기</a></div>
 </div></section>
