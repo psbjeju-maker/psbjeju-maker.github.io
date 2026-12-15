@@ -344,3 +344,12 @@ em{font-style:normal}
 .jc .ask{margin-top:auto;padding-top:16px;font-size:13px;color:#8b7f99}
 .jc .ask a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.recruit{padding:26px 22px}.recruit p{font-size:14px}}
+
+/* 코스어 출석표 */
+.attend{margin-top:40px;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;background:var(--paper);border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+.attend p{color:#5b4f6b;margin-top:8px}
+.attend ol{margin:16px 0 0;padding-left:20px;display:grid;gap:8px;font-weight:600}
+.attend .ask{font-size:13px;color:#8b7f99;margin-top:14px}
+.at-img{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.at-img img{width:100%;border-radius:14px;box-shadow:0 8px 20px rgba(36,22,58,.12)}
+@media(max-width:860px){.attend{grid-template-columns:1fr;padding:22px}}

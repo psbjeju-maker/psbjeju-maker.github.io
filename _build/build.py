@@ -21,9 +21,9 @@ CAT_COLOR = {"fest": "#24163a", "orchard": "#ff8a3d", "santa": "#14402f", "tamna
 # 행사 데이터 (최신 순). img: 대표 사진, poster=True면 포스터를 통째로 보여 줌, photos: 상세 페이지 사진
 EVENTS = [
  dict(slug="santa-2026", cat="santa", year=2026, title="산타왔수다", date="2026.12.12 - 13", place="중문 컨벤션 제2센터", scale="이틀",
-      img="santa02.webp", photos=["santa01.webp", "santa02.webp", "santa08.webp", "santa10.webp", "santa12.webp"],
+      img="santa02.webp", photos=["santa01.webp", "santa02.webp", "santa08.webp", "santa10.webp", "santa12.webp", "attend_santa26.webp"],
       lead="크리스마스에 코스어들이 한자리에 모인 이틀. 무대, 랜덤플레이댄스, 퍼레이드까지 쉬지 않고 달렸어요.",
-      points=["코스프레 퍼레이드", "무대 공연·랜덤플레이댄스", "요원 찾기 미니게임", "피규어·굿즈 플리마켓"]),
+      points=["코스프레 퍼레이드", "무대 공연·랜덤플레이댄스", "코스어 출석표 53명", "요원 찾기 미니게임", "피규어·굿즈 플리마켓"]),
  dict(slug="flea-2026", cat="market", year=2026, title="박서방 피규어·굿즈 플리마켓", date="2026.03 - 11", place="박서방 제주지점 (노형동)", scale="여러 차례",
       img="", photos=[],
       lead="매장에서 수시로 여는 플리마켓이에요. 피규어, 굿즈, 프라모델, 만화책까지 주제를 바꿔 가며 열었어요.",
@@ -67,7 +67,7 @@ EVENTS = [
 
 GALLERY = [  # (파일, 설명, 분류)
  ("santa02.webp", "산타왔수다 2026", "santa"), ("santa08.webp", "산타왔수다 퍼레이드", "santa"), ("santa10.webp", "산타왔수다 랜덤플레이댄스", "santa"),
- ("santa12.webp", "산타왔수다", "santa"), ("santa01.webp", "산타왔수다 단체 사진", "santa"),
+ ("santa12.webp", "산타왔수다", "santa"), ("attend_santa26.webp", "산타왔수다 코스어 명단 53명", "santa"), ("santa01.webp", "산타왔수다 단체 사진", "santa"),
  ("fest26b_039.webp", "페스티벌 2026 포토존", "fest"), ("fest26b_012.webp", "페스티벌 2026 플리마켓", "fest"), ("fest26b_008.webp", "페스티벌 2026 전시", "fest"),
  ("tamla_019.webp", "탐라문화제 2026 랜플", "tamna"), ("poster_tamna2026.webp", "탐라문화제 2026 안내", "tamna"),
  ("op26_002.webp", "할로윈 과수원피스", "orchard"), ("op25_003.webp", "과수원피스 2025", "orchard"), ("poster_orchard2024.webp", "과수원피스 1회 포스터", "orchard"),
@@ -316,9 +316,15 @@ join_pg = f'''
   <div class="joins" data-rv="kids">
     {_jc("셀러·작가", "부스 참가", "피규어·굿즈 플리마켓, 2차 창작, 전시, 체험 부스를 모아요.", ["피규어·굿즈 플리마켓 셀러", "2차 창작 일러스트·굿즈 작가", "피규어·건프라·디오라마 전시", "체험 부스"])}
     {_jc("무대·랜플", "무대 참가", "노래·댄스 무대와 랜덤플레이댄스 신청곡을 받아요.", ["노래·댄스 무대 참가자", "랜덤플레이댄스 신청곡", "코스프레 퍼레이드"])}
-    {_jc("코스어", "코스어로 함께하기", "행사마다 코스어 출석표를 받고, 촬영·무대·이벤트에 함께할 코스어를 모아요.", ["코스어 출석표 참여", "행사 이벤트 요원·캐스팅"])}
     {_jc("협업·제휴", "행사 협업", "축제 안에 코스프레·퀴즈·노래방·디지털 쿠지 부스를 통째로 운영하고, 셀러와 작가를 연결해요.", ["공동 부스·콘텐츠 운영", "IP·브랜드 제휴 (쿠지·한정 굿즈·포토존)", "지역 축제 연계"], chip=False,
          ask=f'<p class="ask">협업 문의는 <a href="mailto:{MAIL}?subject=%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">메일</a> · <a href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡</a>으로 받아요</p>')}
+  </div>
+  <div class="attend" data-rv>
+    <div class="at-txt"><span class="eyebrow">COSPLAYER</span><h2 class="h2 t">코스어 <em class="hl">출석표</em></h2>
+      <p>행사 때마다 인스타에 코스어 출석표를 올려요. 그날 할 코스를 댓글로 남기면 출석 완료!</p>
+      <ol><li>인스타에 올라온 출석표 글 찾기</li><li>댓글에 <b>작품명 - 캐릭터명</b> 남기기</li><li>행사 전에 출석한 캐릭터를 모아 명단으로 올려요</li></ol>
+      <p class="ask">출석은 신청이 아니라서 누구나 편하게 남기면 돼요.</p></div>
+    <div class="at-img"><a href="img/attend_how.webp" target="_blank"><img src="img/attend_how.webp" alt="코스어 출석표 댓글로 출석" loading="lazy"></a><a href="img/attend_santa26.webp" target="_blank"><img src="img/attend_santa26.webp" alt="산타왔수다 2026 코스어 명단 53명" loading="lazy"></a></div>
   </div>
   <div class="next" style="margin-top:22px" data-rv><div class="badge">PHOTO<b>DM</b></div><div><h3 class="t">행사 사진 보내기</h3><p>찍은 사진을 보내 주시면 인스타에 소개해요.</p></div><a class="btn pk" href="#" data-pop>사진 보내기</a></div>
 </div></section>
