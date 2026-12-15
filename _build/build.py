@@ -27,7 +27,7 @@ MAIL = "Makernhobby@gmail.com"
 KAKAO = "https://open.kakao.com/o/sIYvpLqb"
 DM = "https://ig.me/m/psbjeju"  # DM 문의는 전부 박서방 제주지점으로
 
-CATS = [("fest", "페스티벌"), ("orchard", "과수원피스"), ("santa", "산타왔수다"), ("tamna", "탐라문화제"), ("market", "마켓·플리마켓"), ("collab", "함께한 행사")]
+CATS = [("fest", "페스티벌"), ("orchard", "과수원피스"), ("santa", "산타왔수다"), ("tamna", "탐라문화제"), ("culture", "문화예술축제"), ("letsrun", "렛츠런파크"), ("youth", "청소년의 달"), ("market", "플리마켓")]
 CAT_NAME = dict(CATS)
 CAT_COLOR = {k: "#24163a" for k, _ in CATS}
 
@@ -37,10 +37,6 @@ EVENTS = [
       img="santa02.webp", photos=["santa01.webp", "santa02.webp", "santa08.webp", "santa10.webp", "santa12.webp", "attend_santa26.webp"],
       lead="크리스마스에 코스어들이 한자리에 모인 이틀. 무대, 랜덤플레이댄스, 퍼레이드까지 쉬지 않고 달렸어요.",
       points=["코스프레 퍼레이드", "무대 공연·랜덤플레이댄스", "코스어 출석표 53명", "요원 찾기 미니게임", "피규어·굿즈 플리마켓"]),
- dict(slug="flea-2026", cat="market", year=2026, title="박서방 피규어·굿즈 플리마켓", date="2026.03 - 11", place="박서방 제주지점 (노형동)", scale="여러 차례",
-      img="", photos=[],
-      lead="매장에서 수시로 여는 플리마켓이에요. 피규어, 굿즈, 프라모델, 만화책까지 주제를 바꿔 가며 열었어요.",
-      points=["3 - 5월 매주 토요일 플리마켓", "5.2 - 3 · 9.5 - 6 · 11.7 - 8 피규어·굿즈", "5.23 · 6.27 - 28 · 9.26 - 27 프라모델·건프라", "7월 여름 플리마켓, 매시간 피규어 무료 나눔"]),
  dict(slug="orchard-2026", cat="orchard", year=2026, title="할로윈 과수원피스", date="2026.10.31", place="제주 과수원", scale="12팀 · 380명",
       img="op26_002.webp", photos=["op26_002.webp"],
       lead="과수원 하나를 통째로 보물섬으로 만든 할로윈 행사. 제3회 원피스 스탬피드를 메이커앤하비가 단독으로 기획했어요.",
@@ -49,14 +45,18 @@ EVENTS = [
       img="tamla_019.webp", poster="poster_tamna2026.webp", photos=["tamla_019.webp", "poster_tamna2026.webp"],
       lead="제주 신화 속 여섯 신을 코스어로 만나는 '도채비의 보물찾기'. 5일 내내 부스를 열었어요.",
       points=["설문대할망·도채비·영등할망 등 여섯 신 찾기", "가위바위보·윷놀이·오타쿠 퀴즈", "애니송 퀴즈 노래방·랜덤플레이댄스", "폰으로 하는 디지털 쿠지"]),
- dict(slug="culture-2026", cat="collab", year=2026, title="문화예술축제 코스프레 체험", date="2026.06", place="제주", scale="코스프레 부스",
-      img="", photos=[], lead="축제 안에 코스프레 체험부스를 열었어요.", points=["코스프레 체험", "코스어와 사진 찍기"]),
  dict(slug="festival-2026", cat="fest", year=2026, title="메이커앤하비 페스티벌 3회", date="2026.06.6 - 7", place="사라봉다목적체육관", scale="60팀 · 75부스 · 1,380명",
       img="fest26b_039.webp", photos=["fest26b_039.webp", "fest26b_012.webp", "fest26b_008.webp"],
       lead="지금까지 중 가장 컸던 페스티벌. 이틀 동안 1,380명이 다녀갔어요.",
       points=["코스프레 무대·랜덤플레이댄스", "피규어·굿즈 플리마켓", "프라모델·피규어 전시", "2차 창작 작가 부스"]),
- dict(slug="letsrun-2026", cat="collab", year=2026, title="렛츠런파크 반려견축제", date="2026.05", place="렛츠런파크 제주", scale="야외 부스",
+ dict(slug="culture-2026", cat="culture", year=2026, title="문화예술축제 코스프레 체험", date="2026.06.13", place="제주", scale="코스프레 체험 부스",
+      img="", photos=[], lead="축제 안에 코스프레 체험부스를 열었어요.", points=["코스프레 체험", "코스어와 사진 찍기"]),
+ dict(slug="letsrun-2026", cat="letsrun", year=2026, title="렛츠런파크 반려견축제", date="2026.05.17", place="렛츠런파크 제주", scale="야외 부스",
       img="", photos=[], lead="반려견축제에 피규어 플리마켓과 코스프레 체험으로 함께했어요.", points=["피규어 플리마켓", "코스프레 체험"]),
+ dict(slug="flea-2026", cat="market", year=2026, title="박서방 × 메이커앤하비 플리마켓", extra=True, date="2026.03 - 12", place="박서방 제주지점 (노형동)", scale="올해만 열세 번 넘게",
+      img="", photos=[],
+      lead="올해부터는 박서방과 메이커앤하비가 같이 여는 플리마켓이에요. 큰 행사 사이사이에 매장에서 피규어, 굿즈, 프라모델, 만화책까지 주제를 바꿔 가며 계속 열었어요.",
+      points=["3 - 5월 매주 토요일 플리마켓", "5.2 - 3 · 9.5 - 6 · 11.7 - 8 피규어·굿즈", "5.23 · 6.27 - 28 · 9.26 - 27 프라모델·건프라", "7월 여름 플리마켓, 매시간 피규어 무료 나눔", "10.18 · 10.21 · 11.7 - 8 · 12.5 플리마켓"]),
  dict(slug="festival-2025", cat="fest", year=2025, title="메이커앤하비 페스티벌 2회", date="2025.12.6 - 7", place="사라봉다목적체육관", scale="48팀 · 58부스 · 850명",
       img="fest25_036.webp", poster="poster_fest2025.webp", photos=["fest25_036.webp", "poster_fest2025.webp"],
       lead="처음으로 이틀 동안 연 페스티벌. 모두의 노래 스테이지, 모두의 댄스 스테이지를 열었어요.",
@@ -64,11 +64,11 @@ EVENTS = [
  dict(slug="orchard-2025", cat="orchard", year=2025, title="과수원피스 2회", date="2025.11.1", place="제주 과수원", scale="30팀 · 400명",
       img="op25_003.webp", photos=["op25_003.webp"],
       lead="제2회 원피스 스탬피드. 메이커앤하비는 '캡슐가챠 낚시' 부스로 함께했어요.", points=["캡슐가챠 낚시", "서브컬처 플리마켓", "코스프레"]),
- dict(slug="market-2025", cat="market", year=2025, title="메이커앤하비마켓", date="2025.03 - 07", place="팹랩제주", scale="여러 차례",
+ dict(slug="market-2025", cat="market", year=2025, title="메이커앤하비 마켓", extra=True, date="2025.03 - 07", place="팹랩제주", scale="네 차례",
       img="poster_market2025.webp", photos=["poster_market2025.webp", "fest24_048.webp"],
-      lead="메이커와 취미러가 만나는 마켓. 6월과 7월에는 '이세계 플리마켓'으로 퀘스트를 깨며 굿즈를 모았어요.",
+      lead="박서방과 같이 열기 전, 2025년에 메이커앤하비가 먼저 열던 마켓. 메이커와 취미러가 만나는 자리였어요. 6월과 7월에는 '이세계 플리마켓'으로 퀘스트를 깨며 굿즈를 모았어요.",
       points=["3.8 첫 메이커앤하비마켓", "4.12 박서방 낚시터", "6.14 이세계 플리마켓", "7.12 이세계 플리마켓"]),
- dict(slug="youth-2025", cat="collab", year=2025, title="청소년의 달 기념행사", date="2025.05", place="제주", scale="대회·체험",
+ dict(slug="youth-2025", cat="youth", year=2025, title="청소년의 달 기념행사", date="2025.05.17", place="제주", scale="대회·체험",
       img="", photos=[], lead="청소년의 달 행사에서 e스포츠 챌린지와 게임 캐릭터 코스프레 대회를 함께했어요.", points=["e스포츠 챌린지", "게임 캐릭터 코스프레 대회"]),
  dict(slug="orchard-2024", cat="orchard", year=2024, title="과수원피스 1회", date="2024.11.3", place="제주 과수원", scale="13팀 · 250명",
       img="poster_orchard2024.webp", poster="poster_orchard2024.webp", photos=["poster_orchard2024.webp"],
@@ -186,7 +186,7 @@ def popup(up, auto):
 def ev_card(v, up="{up}", lazy=True):
     c = CAT_COLOR[v["cat"]]
     ph = f'<img src="{up}img/{v["img"]}" alt=""{" loading=lazy" if lazy else ""}>' if v["img"] else f'<div class="ty"><small>{e(CAT_NAME[v["cat"]])}</small>{v["year"]}</div>'
-    return f'''<a class="ev" href="{up}events/{v["slug"]}.html" data-cat="{v["cat"]}" data-y="{v["year"]}" style="--c:{c}">
+    return f'''<a class="ev" href="{up}events/{v["slug"]}.html" data-cat="{v["cat"]}" data-y="{"extra" if v.get("extra") else v["year"]}" style="--c:{c}">
   <div class="ph">{ph}<span class="yr">{e(CAT_NAME[v["cat"]])}</span></div>
   <div class="bd"><h3 class="t">{e(v["title"])}</h3><div class="meta">{e(v["date"])} · {e(v["place"])}</div><div class="meta">{e(v["scale"])}</div><span class="go">자세히 보기</span></div>
 </a>'''
@@ -209,7 +209,7 @@ series = [("festival-2026", "fest26b_039.webp", "매년 여는 메인 축제", "
           ("santa-2026", "santa02.webp", "크리스마스 코스프레", "산타왔수다", "산타도 오고 코스어도 오고, 이틀 내내 무대랑 랜플"),
           ("tamna-2026", "tamla_019.webp", "제주 신화 코스프레", "탐라문화제 부스", "제주 신화 여섯 신을 코스어로 찾고, 디지털 쿠지까지")]
 rail = "".join(f'<a class="sr" href="events/{s}.html"><img src="img/{i}" alt="" loading="lazy"><div class="in"><div class="n">{e(n)}</div><h3 class="t">{e(t)}</h3><p>{e(p)}</p></div></a>' for s, i, n, t, p in series)
-recent = "".join(ev_card(v) for v in EVENTS[:6])
+recent = "".join(ev_card(v) for v in [x for x in EVENTS if not x.get("extra")][:6])
 marq = "".join(f"<b class=t>{x}</b>" for x in ["MAKER &amp; HOBBY FESTIVAL", "산타왔수다", "과수원피스", "탐라문화제", "메이커앤하비마켓", "랜덤플레이댄스", "코스프레"] * 2)
 
 home = f'''
@@ -272,7 +272,8 @@ home = f'''
 flt = '<button type="button" data-v="all" aria-pressed="true">전체</button>' + "".join(f'<button type="button" data-v="{k}" aria-pressed="false">{n}</button>' for k, n in CATS)
 lst = ""
 for y in (2026, 2025, 2024):
-    lst += f'<h2 class="yrh t" data-y="{y}">{y}</h2>' + "".join(ev_card(v) for v in EVENTS if v["year"] == y)
+    lst += f'<h2 class="yrh t" data-y="{y}">{y}</h2>' + "".join(ev_card(v) for v in EVENTS if v["year"] == y and not v.get("extra"))
+lst += '<h2 class="yrh t" data-y="extra">번외 · 사이사이 열린 플리마켓</h2>' + "".join(ev_card(v) for v in EVENTS if v.get("extra"))
 events_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 행사</div>
