@@ -5,6 +5,19 @@
 import os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+from PIL import Image as _Im
+os.makedirs("img/t", exist_ok=True)
+def thumb(f):
+    # 갤러리용 600px 썸네일 + 실제 크기(자리 먼저 잡아서 사진이 뜰 때 칸이 흔들리지 않게)
+    t = "img/t/" + f
+    if not os.path.exists(t) or os.path.getmtime(t) < os.path.getmtime("img/" + f):
+        im = _Im.open("img/" + f); im.thumbnail((600, 1200)); im.save(t, quality=74)
+    w, h = _Im.open(t).size
+    return "t/" + f, w, h
+def gimg(f, up, i, alt=""):
+    tf, w, h = thumb(f)
+    ld = ' fetchpriority="high"' if i < 4 else (' loading="eager"' if i < 10 else ' loading="lazy"')
+    return f'<img src="{up}img/{tf}" width="{w}" height="{h}" alt="{alt}" decoding="async"{ld}>'
 
 MH_IG = "https://www.instagram.com/makernhobby/"
 PS_IG = "https://www.instagram.com/psbjeju/"
@@ -16,7 +29,7 @@ DM = "https://ig.me/m/psbjeju"  # DM 문의는 전부 박서방 제주지점으�
 
 CATS = [("fest", "페스티벌"), ("orchard", "과수원피스"), ("santa", "산타왔수다"), ("tamna", "탐라문화제"), ("market", "마켓·플리마켓"), ("collab", "함께한 행사")]
 CAT_NAME = dict(CATS)
-CAT_COLOR = {"fest": "#24163a", "orchard": "#ff8a3d", "santa": "#14402f", "tamna": "#2f8fe0", "market": "#6a4fd8", "collab": "#ff4d8d"}
+CAT_COLOR = {k: "#24163a" for k, _ in CATS}
 
 # 행사 데이터 (최신 순). img: 대표 사진, poster=True면 포스터를 통째로 보여 줌, photos: 상세 페이지 사진
 EVENTS = [
@@ -106,6 +119,7 @@ ICON = {
 }
 e = html.escape
 
+PREF = ""
 def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 메이커앤하비", auto_pop=False):
     depth = path.count("/")
     up = "../" * depth
@@ -127,7 +141,7 @@ def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 �
 <link rel="icon" href="{up}img/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="{up}assets/site.css">
-</head>
+{PREF.replace("{up}", up) if path != "gallery.html" else ""}</head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <div id="bar"></div>
@@ -136,6 +150,7 @@ def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 �
   <nav class="gnb" aria-label="주 메뉴">{gnb}</nav>
   <a class="cta" href="#" data-pop>사진 보내기</a>
 </div></header>
+<nav class="tab" aria-label="메뉴">{tab}</nav>
 <main id="main">
 {body}
 </main>
@@ -145,7 +160,6 @@ def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 �
   <div><h4>박서방 제주지점</h4><a href="{PS_IG}" target="_blank" rel="noopener">인스타그램 @psbjeju</a><a href="{PS_X}" target="_blank" rel="noopener">X @psbjeju</a><a href="{PS_BLOG}" target="_blank" rel="noopener">네이버 블로그</a><a href="tel:064-742-0083">064-742-0083</a></div>
   <div class="cp">© Maker &amp; Hobby · Jeju</div>
 </div></footer>
-<nav class="tab" aria-label="하단 메뉴">{tab}</nav>
 {popup(up, auto_pop)}
 <script src="{up}assets/site.js"></script>
 </body>
@@ -155,7 +169,7 @@ def popup(up, auto):
     return f'''<div class="pop" role="dialog" aria-modal="true" aria-label="사진 보내주세요"{" data-auto" if auto else ""}>
   <div class="pbox">
     <button class="x" type="button" data-close aria-label="닫기">×</button>
-    <div class="ptag">산타왔수다 다녀온 사람 손!</div>
+    <div class="ptag">행사 다녀온 사람 손!</div>
     <h3 class="t">인스타에 <em>같이 자랑</em>해요<br>사진 보내주세요</h3>
     <p>보내주신 사진, 인스타에 예쁘게 소개할게요</p>
     <img class="ru" src="{up}img/rudolph.png" alt="">
@@ -202,7 +216,7 @@ home = f'''
 <section class="hero"><div class="wrap">
   <div>
     <span class="eyebrow up" style="--d:.05s">제주 코스프레·서브컬처 행사팀</span>
-    <h1 class="t"><span class="ln up" style="--d:.12s">제주에서 <em class="hl">덕질</em>할 사람,</span><span class="ln up" style="--d:.24s">여기 모여</span></h1>
+    <h1 class="t"><span class="ln up" style="--d:.12s"><em class="hl">제주</em>에서 <em class="hl">덕질</em>할 사람,</span><span class="ln up" style="--d:.24s">여기 모여</span></h1>
     <p class="lead up" style="--d:.38s">코스프레부터 랜플, 피규어 플리마켓까지.<br>좋아하는 거 같이 즐겨요.</p>
     <div class="acts up" style="--d:.5s"><a class="btn pk" href="events.html">행사 보러 가기</a><a class="btn ln" href="join.html">참여·부스 신청</a></div>
   </div>
@@ -273,7 +287,8 @@ events_pg = f'''
 
 # ---------- 갤러리 ----------
 gflt = '<button type="button" data-v="all" aria-pressed="true">전체</button>' + "".join(f'<button type="button" data-v="{k}" aria-pressed="false">{n}</button>' for k, n in CATS if any(g[2] == k for g in GALLERY))
-gal = "".join(f'<figure class="gi" data-cat="{c}" data-full="img/{f}" data-cap="{e(t)}"><img src="img/{f}" alt="{e(t)}" loading="lazy"><span>{e(t)}</span></figure>' for f, t, c in GALLERY)
+gal = "".join(f'<figure class="gi" data-cat="{c}" data-full="img/{f}" data-cap="{e(t)}">{gimg(f, "", i, e(t))}<span>{e(t)}</span></figure>' for i, (f, t, c) in enumerate(GALLERY))
+PREF = "".join(f'<link rel="prefetch" as="image" href="{{up}}img/t/{f}">\n' for f, _, _ in GALLERY[:8])
 gallery_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 갤러리</div>
@@ -371,7 +386,7 @@ def detail(v, i):
     ph = ""
     if v["photos"]:
         ph = '<h2 class="h2 t" style="font-size:28px;margin-top:40px">현장 <em class="hl">사진</em></h2><div class="gal">' + "".join(
-            f'<figure class="gi" data-cat="{v["cat"]}" data-full="../img/{f}" data-cap="{e(v["title"])}"><img src="../img/{f}" alt="" loading="lazy"></figure>' for f in v["photos"]) + "</div>"
+            f'<figure class="gi" data-cat="{v["cat"]}" data-full="../img/{f}" data-cap="{e(v["title"])}">{gimg(f, "../", j)}</figure>' for j, f in enumerate(v["photos"])) + "</div>"
     prev = EVENTS[i - 1] if i > 0 else None
     nxt = EVENTS[i + 1] if i + 1 < len(EVENTS) else None
     pager = '<div class="pager">' + (f'<a href="{prev["slug"]}.html"><small>최근 행사</small><b>{e(prev["title"])}</b></a>' if prev else "<span></span>") + (f'<a href="{nxt["slug"]}.html"><small>이전 행사</small><b>{e(nxt["title"])}</b></a>' if nxt else "<span></span>") + "</div>"
