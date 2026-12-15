@@ -119,6 +119,8 @@ ICON = {
 }
 e = html.escape
 
+import time as _t
+_VER = _t.strftime('%m%d%H%M')
 PREF = ""
 def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 메이커앤하비", auto_pop=False):
     depth = path.count("/")
@@ -140,7 +142,7 @@ def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 �
 <meta property="og:image" content="https://psbjeju-maker.github.io/img/fest26b_039.webp">
 <link rel="icon" href="{up}img/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v={_VER}">
 {PREF.replace("{up}", up) if path != "gallery.html" else ""}</head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -161,7 +163,7 @@ def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 �
   <div class="cp">© Maker &amp; Hobby · Jeju</div>
 </div></footer>
 {popup(up, auto_pop)}
-<script src="{up}assets/site.js"></script>
+<script src="{up}assets/site.js?v={_VER}"></script>
 </body>
 </html>'''
 
