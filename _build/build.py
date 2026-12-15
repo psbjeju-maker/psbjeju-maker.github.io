@@ -287,18 +287,25 @@ events_pg = f'''
 '''
 
 # ---------- 갤러리 ----------
-gflt = '<button type="button" data-v="all" aria-pressed="true">전체</button>' + "".join(f'<button type="button" data-v="{k}" aria-pressed="false">{n}</button>' for k, n in CATS if any(g[2] == k for g in GALLERY))
-gal = "".join(f'<figure class="gi" data-cat="{c}" data-full="img/{f}" data-cap="{e(t)}">{gimg(f, "", i, e(t))}<span>{e(t)}</span></figure>' for i, (f, t, c) in enumerate(GALLERY))
-PREF = "".join(f'<link rel="prefetch" as="image" href="{{up}}img/t/{f}">\n' for f, _, _ in GALLERY[:8])
+gflt = '<button type="button" data-v="all" aria-pressed="true">전체</button>' + "".join(f'<button type="button" data-v="{k}" aria-pressed="false">{n}</button>' for k, n in CATS if any(v["cat"] == k and v["photos"] for v in EVENTS))
+albums = "".join(f'''<a class="ev al" href="#{v["slug"]}" data-album="{v["slug"]}" data-cat="{v["cat"]}" style="--c:#24163a">
+  <div class="ph"><img src="img/{thumb(v["img"])[0]}" alt="" loading="lazy"><span class="yr">{e(CAT_NAME[v["cat"]])}</span></div>
+  <div class="bd"><h3 class="t">{e(v["title"])}</h3><div class="meta">{e(v["date"])}</div><div class="meta">사진 {len(v["photos"])}장</div><span class="go">사진 보기</span></div></a>''' for v in EVENTS if v["photos"] and v["img"])
+def _alb(v):
+    figs = "".join(f'<figure class="gi" data-full="img/{f}" data-cap="{e(v["title"])}"><img data-src="img/{thumb(f)[0]}" width="{thumb(f)[1]}" height="{thumb(f)[2]}" alt="{e(v["title"])}" decoding="async"></figure>' for f in v["photos"])
+    return f'<div class="alb" data-alb="{v["slug"]}" hidden><div class="alb-h"><button type="button" class="alb-back">← 앨범 목록</button><h2 class="t">{e(v["title"])}</h2><p class="meta">{e(v["date"])} · 사진 {len(v["photos"])}장</p></div><div class="gal">{figs}</div></div>'
+alb_secs = "".join(_alb(v) for v in EVENTS if v["photos"] and v["img"])
+PREF = ""
 gallery_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 갤러리</div>
   <h1 class="t">현장 <em class="hl">사진첩</em></h1>
-  <p class="sub">구경하다가 아는 사람 발견할지도? 누르면 크게 보여요.</p>
+  <p class="sub">행사를 고르면 그 행사 사진만 열려요. 사진을 누르면 크게 보여요.</p>
 </div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">
-  <div class="filters" data-for="#gal">{gflt}</div>
-  <div class="gal" id="gal">{gal}</div>
+  <div id="albview"><div class="filters" data-for="#albums">{gflt}</div>
+  <div class="grid" id="albums">{albums}</div></div>
+  {alb_secs}
   <div class="next" style="margin-top:30px" data-rv><div class="badge">YOUR<b>PIC</b></div><div><h3 class="t">내 사진도 올려 주세요</h3><p>보내 주신 사진은 인스타에 소개해요.</p></div><a class="btn pk" href="#" data-pop>사진 보내기</a></div>
 </div></section>
 <div class="lb" role="dialog" aria-label="사진 크게 보기"><button class="x" aria-label="닫기">×</button><button class="pv" aria-label="이전">‹</button><img alt=""><button class="nx" aria-label="다음">›</button><p></p></div>

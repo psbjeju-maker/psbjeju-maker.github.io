@@ -70,14 +70,26 @@
     });
   });
 
+  /* 갤러리 앨범: 고른 행사 사진만 불러옴 */
+  var av = $('#albview');
+  if (av){
+    function route(){
+      var h = decodeURIComponent(location.hash.slice(1)), hit = null;
+      $$('.alb').forEach(function(s){ var on = s.getAttribute('data-alb') === h; s.hidden = !on; if (on){ hit = s; $$('img[data-src]', s).forEach(function(i){ i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); }); } });
+      av.hidden = !!hit; if (hit) scrollTo(0, 0);
+    }
+    addEventListener('hashchange', route); route();
+    $$('.alb-back').forEach(function(b){ b.addEventListener('click', function(){ history.back(); if (location.hash) location.hash = ''; }); });
+  }
+
   /* 사진 크게 보기 */
   var lb = $('.lb');
   if (lb){
     var items = [], idx = 0, img = $('img', lb), cap = $('p', lb);
-    function show(i){ var vis = items.filter(function(x){ return !x.classList.contains('hide'); }); if (!vis.length) return;
+    function show(i){ var vis = items.filter(function(x){ return !x.classList.contains('hide') && !x.closest('[hidden]'); }); if (!vis.length) return;
       idx = (i + vis.length) % vis.length; var el = vis[idx]; img.src = el.getAttribute('data-full'); cap.textContent = el.getAttribute('data-cap') || ''; lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
     items = $$('[data-full]');
-    items.forEach(function(el){ el.addEventListener('click', function(){ var vis = items.filter(function(x){ return !x.classList.contains('hide'); }); show(vis.indexOf(el)); }); });
+    items.forEach(function(el){ el.addEventListener('click', function(){ var vis = items.filter(function(x){ return !x.classList.contains('hide') && !x.closest('[hidden]'); }); show(vis.indexOf(el)); }); });
     function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
     $('.x', lb).onclick = close; $('.pv', lb).onclick = function(e){ e.stopPropagation(); show(idx - 1); }; $('.nx', lb).onclick = function(e){ e.stopPropagation(); show(idx + 1); };
     lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
