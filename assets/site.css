@@ -134,6 +134,7 @@ em{font-style:normal}
 @media(max-width:560px){.grid{grid-template-columns:1fr;gap:10px}
   .grid .ev{flex-direction:row;border-radius:18px}
   .grid .ev .ph{flex:0 0 112px;aspect-ratio:auto;min-height:112px}
+  .grid .ev .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .grid .ev .ph .ty{font-size:30px;padding:12px}.grid .ev .ph .ty small{font-size:11px;margin-bottom:4px}
   .grid .ev .ph .yr{font-size:10.5px;left:8px;top:8px;padding:3px 7px}
   .grid .ev .bd{padding:12px 14px;gap:2px}.grid .ev h3{font-size:17px}.grid .ev .meta{font-size:13px}.grid .ev .go{display:none}}
