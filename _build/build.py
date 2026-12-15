@@ -44,8 +44,6 @@ EVENTS = [
       points=["코스프레 무대·랜덤플레이댄스", "피규어·굿즈 플리마켓", "프라모델·피규어 전시", "2차 창작 작가 부스"]),
  dict(slug="letsrun-2026", cat="collab", year=2026, title="렛츠런파크 반려견축제", date="2026.05", place="렛츠런파크 제주", scale="야외 부스",
       img="", photos=[], lead="반려견축제에 피규어 플리마켓과 코스프레 체험으로 함께했어요.", points=["피규어 플리마켓", "코스프레 체험"]),
- dict(slug="bookcafe-2026", cat="market", year=2026, title="오타쿠 북카페데이", date="2026.05 -", place="박서방 제주지점", scale="매월 2주차",
-      img="", photos=[], lead="만화책 읽으며 덕질 수다 떠는 날. 매월 2주차에 열어요.", points=["만화책·라노벨 자유 열람", "덕질 수다"]),
  dict(slug="festival-2025", cat="fest", year=2025, title="메이커앤하비 페스티벌 2회", date="2025.12.6 - 7", place="사라봉다목적체육관", scale="48팀 · 58부스 · 850명",
       img="fest25_036.webp", poster="poster_fest2025.webp", photos=["fest25_036.webp", "poster_fest2025.webp"],
       lead="처음으로 이틀 동안 연 페스티벌. 모두의 노래 스테이지, 모두의 댄스 스테이지를 열었어요.",
@@ -53,16 +51,12 @@ EVENTS = [
  dict(slug="orchard-2025", cat="orchard", year=2025, title="과수원피스 2회", date="2025.11.1", place="제주 과수원", scale="30팀 · 400명",
       img="op25_003.webp", photos=["op25_003.webp"],
       lead="제2회 원피스 스탬피드. 메이커앤하비는 '캡슐가챠 낚시' 부스로 함께했어요.", points=["캡슐가챠 낚시", "서브컬처 플리마켓", "코스프레"]),
- dict(slug="tamna-2025", cat="tamna", year=2025, title="제64회 탐라문화제 부스", date="2025.10", place="탐라문화제 행사장", scale="부스",
-      img="", photos=[], lead="탐라문화제에 처음 부스를 열었어요. 귀살대 코스어를 모아 함께 갔어요.", points=["귀살대 코스어 모집", "체험 부스"]),
  dict(slug="market-2025", cat="market", year=2025, title="메이커앤하비마켓", date="2025.03 - 07", place="팹랩제주", scale="여러 차례",
       img="poster_market2025.webp", photos=["poster_market2025.webp", "fest24_048.webp"],
       lead="메이커와 취미러가 만나는 마켓. 6월과 7월에는 '이세계 플리마켓'으로 퀘스트를 깨며 굿즈를 모았어요.",
       points=["3.8 첫 메이커앤하비마켓", "4.12 박서방 낚시터", "6.14 이세계 플리마켓", "7.12 이세계 플리마켓"]),
  dict(slug="youth-2025", cat="collab", year=2025, title="청소년의 달 기념행사", date="2025.05", place="제주", scale="대회·체험",
       img="", photos=[], lead="청소년의 달 행사에서 e스포츠 챌린지와 게임 캐릭터 코스프레 대회를 함께했어요.", points=["e스포츠 챌린지", "게임 캐릭터 코스프레 대회"]),
- dict(slug="santa-2024", cat="santa", year=2024, title="산타왔수다 (크리스마스 선물전)", date="2024.12.6 - 8", place="제주국제컨벤션센터", scale="참여 부스",
-      img="", photos=[], lead="크리스마스 선물전 '산타왔수다'에 부스로 참여했어요. 2026년에는 직접 판을 키웠어요.", points=["크리스마스 선물전 부스"]),
  dict(slug="orchard-2024", cat="orchard", year=2024, title="과수원피스 1회", date="2024.11.3", place="제주 과수원", scale="13팀 · 250명",
       img="poster_orchard2024.webp", poster="poster_orchard2024.webp", photos=["poster_orchard2024.webp"],
       lead="과수원에서 연 첫 서브컬처 행사, 원피스 스탬피드.", points=["감귤따기 체험", "과수원 그리기", "코스어와 포토타임", "서브컬처 플리마켓"]),
@@ -81,6 +75,26 @@ GALLERY = [  # (파일, 설명, 분류)
  ("fest24_092.webp", "페스티벌 2024 전시", "fest"), ("fest24_048.webp", "작품 전시", "fest"), ("poster_fest2024.webp", "페스티벌 2024 포스터", "fest"),
  ("poster_market2025.webp", "메이커앤하비마켓", "market"), ("game_w.webp", "귤 자르기 랭킹전", "orchard"),
 ]
+
+# D:\행사 원본에서 골라 얼굴을 가린 사진 (파일 이름 앞부분 → 행사)
+import os as _os
+_PREFIX = {"letsrun": "letsrun-2026", "culture": "culture-2026", "youth": "youth-2025", "flea": "flea-2026",
+           "tamna26": "tamna-2026", "market25": "market-2025", "santa26": "santa-2026",
+           "fest24": "festival-2024", "fest25": "festival-2025", "fest26": "festival-2026",
+           "orch24": "orchard-2024", "orch25": "orchard-2025", "orch26": "orchard-2026"}
+_COVER = {"letsrun-2026": "letsrun_16.webp", "culture-2026": "culture_01.webp", "youth-2025": "youth_06.webp", "flea-2026": "flea_05.webp"}
+_BY = {v["slug"]: v for v in EVENTS}
+_IMG = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "img")
+for _f in sorted(_os.listdir(_IMG)):
+    _k = _f.rsplit("_", 1)[0]
+    if _k in _PREFIX and _f.endswith(".webp") and len(_f.rsplit("_", 1)[1]) == 7 and _f.rsplit("_", 1)[1][:2].isdigit():
+        _v = _BY[_PREFIX[_k]]
+        if _f not in _v["photos"]:
+            _v["photos"].append(_f)
+            GALLERY.append((_f, _v["title"], _v["cat"]))
+for _s, _c in _COVER.items():
+    if not _BY[_s]["img"]:
+        _BY[_s]["img"] = _c
 
 NAV = [("index.html", "홈"), ("events.html", "행사"), ("gallery.html", "갤러리"), ("join.html", "참여하기"), ("about.html", "소개")]
 ICON = {
