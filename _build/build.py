@@ -214,8 +214,8 @@ home = f'''
 <section class="sec tight"><div class="wrap">
   <div class="next" data-rv>
     <div class="badge">NEXT<b>2027</b></div>
-    <div><h3 class="t">다음 행사 준비 중</h3><p>일정 나오면 메이커앤하비 인스타에 제일 먼저 올려요.</p></div>
-    <a class="btn pk" href="{MH_IG}" target="_blank" rel="noopener">알림 받으러 가기</a>
+    <div><h3 class="t">다음 행사 준비 중</h3><p>일정 나오면 박서방 제주지점·메이커앤하비 인스타에 제일 먼저 올려요.</p></div>
+    <div class="nb"><a class="btn pk" href="{PS_IG}" target="_blank" rel="noopener">박서방 인스타</a><a class="btn ln" href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타</a></div>
   </div>
 </div></section>
 
@@ -369,8 +369,8 @@ def detail(v, i):
   <div class="facts" data-rv="kids"><div class="fact"><small>언제</small><b>{e(v["date"])}</b></div><div class="fact"><small>어디서</small><b>{e(v["place"])}</b></div><div class="fact"><small>규모</small><b>{e(v["scale"])}</b></div></div>
   <div class="dt-body">
     <div class="txt" data-rv><p>{e(v["lead"])}</p><ul class="pts">{pts}</ul>{ph}</div>
-    <aside class="side" data-rv><h3 class="t">다음 행사도 같이 가자</h3><p>다음 행사 소식은 메이커앤하비 인스타에 제일 먼저 올라와요.</p>
-      <a class="btn pk" href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타</a><a class="btn ln" href="#" data-pop>이 행사 사진 보내기</a></aside>
+    <aside class="side" data-rv><h3 class="t">다음 행사도 같이 가자</h3><p>다음 행사 소식은 박서방 제주지점·메이커앤하비 인스타에 제일 먼저 올라와요.</p>
+      <a class="btn pk" href="{PS_IG}" target="_blank" rel="noopener">박서방 인스타</a><a class="btn ln" href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타</a><a class="btn ln" href="#" data-pop>이 행사 사진 보내기</a></aside>
   </div>
   {pager}
 </div></section>

@@ -93,7 +93,8 @@ em{font-style:normal}
 .next .badge b{display:block;font-size:26px}
 .next h3{font-size:21px}
 .next p{color:var(--mute);font-size:15px}
-@media(max-width:640px){.next{grid-template-columns:auto 1fr}.next .btn{grid-column:1/-1}}
+.next .nb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.next{grid-template-columns:auto 1fr}.next .btn{grid-column:1/-1}.next .nb{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.next .nb .btn{grid-column:auto;padding-left:8px;padding-right:8px;justify-content:center;font-size:14px}}
 
 /* 바로가기 타일 */
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
