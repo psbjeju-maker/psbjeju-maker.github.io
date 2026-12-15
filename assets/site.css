@@ -326,3 +326,6 @@ em{font-style:normal}
 .js .hero .up{opacity:0;animation:up .8s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:var(--d,0s)}
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.js .rv,.js .hero .up{opacity:1!important;transform:none!important;animation:none!important}.mascot,.marq div{animation:none}::view-transition-group(*){animation:none}}
+
+.jc .chips{display:flex;gap:6px;flex-wrap:wrap}.jc .chips .chip{align-self:flex-start}
+.chip.wait{background:#fff3c4;color:#8a5a00}

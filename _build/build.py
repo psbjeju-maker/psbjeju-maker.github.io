@@ -12,7 +12,7 @@ PS_X = "https://x.com/psbjeju"
 PS_BLOG = "https://blog.naver.com/touyo555"
 MAIL = "Makernhobby@gmail.com"
 KAKAO = "https://open.kakao.com/o/sIYvpLqb"
-DM = "https://ig.me/m/makernhobby"
+DM = "https://ig.me/m/psbjeju"  # DM 문의는 전부 박서방 제주지점으로
 
 CATS = [("fest", "페스티벌"), ("orchard", "과수원피스"), ("santa", "산타왔수다"), ("tamna", "탐라문화제"), ("market", "마켓·플리마켓"), ("collab", "함께한 행사")]
 CAT_NAME = dict(CATS)
@@ -180,7 +180,7 @@ def ev_card(v, up="{up}", lazy=True):
 SNS = f'''<div class="sns" data-rv="kids">
   <div class="sn mh"><div class="who"><i><img src="{{up}}img/logo.png" alt=""></i><div><h3 class="t">메이커앤하비</h3><div class="id">@makernhobby</div></div></div>
     <p>행사 공지, 부스·무대 모집, 행사 사진은 여기서 제일 먼저 올라와요.</p>
-    <div class="row"><a href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타 바로 가기</a><a href="{DM}" target="_blank" rel="noopener">DM 보내기</a></div></div>
+    <div class="row"><a href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타 바로 가기</a><a href="{DM}" target="_blank" rel="noopener">DM 문의 (박서방)</a></div></div>
   <div class="sn ps"><div class="who"><i><img src="{{up}}img/mascot.webp" alt=""></i><div><h3 class="t">박서방 제주지점</h3><div class="id">@psbjeju · 운영 거점 매장</div></div></div>
     <p>피규어·굿즈·만화책 입고 소식과 매장 플리마켓은 박서방 제주지점에서 알려요.</p>
     <div class="row"><a href="{PS_IG}" target="_blank" rel="noopener">박서방 인스타 바로 가기</a><a href="{PS_BLOG}" target="_blank" rel="noopener">블로그</a></div></div>
@@ -293,22 +293,22 @@ join_pg = f'''
 <section class="ph-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 참여하기</div>
   <h1 class="t">구경만 하기 <em class="hl">아쉽다면?</em></h1>
-  <p class="sub">부스, 코스프레, 무대, 협업까지 여기서 신청해요. 모집 공지는 메이커앤하비 인스타에 올라와요.</p>
+  <p class="sub">행사 때마다 이런 분들을 모집해요. <b>지금은 모집 기간이 아니에요.</b> 모집이 열리면 박서방 제주지점·메이커앤하비 인스타에 공지할게요. 궁금한 건 DM이나 오픈 카톡으로 편하게 물어봐 주세요.</p>
 </div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">
   <div class="joins" data-rv="kids">
-    <div class="jc"><span class="chip tag">셀러·작가</span><h3 class="t">부스 참가</h3><p>피규어·굿즈 플리마켓, 2차 창작, 전시, 체험 부스를 모집해요.</p>
+    <div class="jc"><div class="chips"><span class="chip tag">셀러·작가</span><span class="chip wait">지금은 모집 전</span></div><h3 class="t">부스 참가</h3><p>피규어·굿즈 플리마켓, 2차 창작, 전시, 체험 부스를 모아요.</p>
       <ul><li>피규어·굿즈 플리마켓 셀러</li><li>2차 창작 일러스트·굿즈 작가</li><li>피규어·건프라·디오라마 전시</li><li>체험 부스</li></ul>
-      <div class="row"><a class="btn pk" href="{MH_IG}" target="_blank" rel="noopener">모집 공지 보기</a><a class="btn ln" href="{DM}" target="_blank" rel="noopener">DM 문의</a></div></div>
-    <div class="jc"><span class="chip tag">무대·랜플</span><h3 class="t">무대 참가</h3><p>노래·댄스 무대와 랜덤플레이댄스 신청곡을 받아요.</p>
+      <div class="row"><a class="btn pk" href="{DM}" target="_blank" rel="noopener">인스타 DM 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
+    <div class="jc"><div class="chips"><span class="chip tag">무대·랜플</span><span class="chip wait">지금은 모집 전</span></div><h3 class="t">무대 참가</h3><p>노래·댄스 무대와 랜덤플레이댄스 신청곡을 받아요.</p>
       <ul><li>노래·댄스 무대 참가자</li><li>랜덤플레이댄스 신청곡</li><li>코스프레 퍼레이드</li></ul>
-      <div class="row"><a class="btn pk" href="{MH_IG}" target="_blank" rel="noopener">모집 공지 보기</a><a class="btn ln" href="{DM}" target="_blank" rel="noopener">DM 문의</a></div></div>
-    <div class="jc"><span class="chip tag">코스어</span><h3 class="t">코스어로 함께하기</h3><p>행사마다 코스어 출석표를 받고, 촬영·무대·이벤트에 함께할 코스어를 모아요.</p>
+      <div class="row"><a class="btn pk" href="{DM}" target="_blank" rel="noopener">인스타 DM 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
+    <div class="jc"><div class="chips"><span class="chip tag">코스어</span><span class="chip wait">지금은 모집 전</span></div><h3 class="t">코스어로 함께하기</h3><p>행사마다 코스어 출석표를 받고, 촬영·무대·이벤트에 함께할 코스어를 모아요.</p>
       <ul><li>코스어 출석표 참여</li><li>행사 이벤트 요원·캐스팅</li></ul>
-      <div class="row"><a class="btn pk" href="{MH_IG}" target="_blank" rel="noopener">인스타에서 보기</a><a class="btn ln" href="{DM}" target="_blank" rel="noopener">DM 문의</a></div></div>
+      <div class="row"><a class="btn pk" href="{DM}" target="_blank" rel="noopener">인스타 DM 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
     <div class="jc"><span class="chip tag">협업·제휴</span><h3 class="t">행사 협업</h3><p>축제 안에 코스프레·퀴즈·노래방·디지털 쿠지 부스를 통째로 운영하고, 셀러와 작가를 연결해요.</p>
       <ul><li>공동 부스·콘텐츠 운영</li><li>IP·브랜드 제휴 (쿠지·한정 굿즈·포토존)</li><li>지역 축제 연계</li></ul>
-      <div class="row"><a class="btn dk" href="mailto:{MAIL}?subject=%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn ln" href="tel:064-742-0083">전화 문의</a></div></div>
+      <div class="row"><a class="btn dk" href="mailto:{MAIL}?subject=%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn ln" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡 문의</a></div></div>
   </div>
   <div class="next" style="margin-top:22px" data-rv><div class="badge">PHOTO<b>DM</b></div><div><h3 class="t">행사 사진 보내기</h3><p>찍은 사진을 보내 주시면 인스타에 소개해요.</p></div><a class="btn pk" href="#" data-pop>사진 보내기</a></div>
 </div></section>
