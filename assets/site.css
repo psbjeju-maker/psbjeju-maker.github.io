@@ -294,6 +294,29 @@ em{font-style:normal}
 .pbox .small{font-size:12px;color:#a9c7b8;margin-top:10px;text-align:left}
 .pbox .bot{display:flex;justify-content:space-between;margin-top:12px;border-top:1px solid #2f6450;padding-top:8px}
 .pbox .bot button{color:#d9eadf;font-size:14px;padding:8px}
+@media(max-width:619px){
+  .pop{align-items:center;padding:16px}
+  .pbox{max-width:340px;max-height:86vh;border-radius:22px;padding:18px 16px 10px}
+  .pbox .x{width:32px;height:32px;font-size:18px;right:8px;top:8px}
+  .pbox .ptag{font-size:12.5px}
+  .pbox h3{font-size:21px;margin:4px 0 2px}
+  .pbox h3+p{font-size:13px}
+  .pbox .ru{display:none!important}
+  .pbox h3+p{margin-bottom:10px}
+  .pcard li{padding:3px 0}
+  .pcard li{font-size:12.5px}
+  .pbtn.kakao,.pbtn.mail{display:inline-block;box-sizing:border-box;width:calc(50% - 3.5px);font-size:14px;vertical-align:top}
+  .pbtn.kakao{margin-right:3px}
+  .pcard{padding:10px 12px 8px;border-radius:12px}
+  .pcard h4{font-size:14.5px;margin-bottom:2px}
+  .pcard li{padding:4px 0;font-size:13px}
+  .pcard p{font-size:13px;margin-top:4px}
+  .pbox .go{font-size:13px;margin:10px 0 8px}
+  .pbtn{padding:10px;margin-bottom:6px;font-size:15px;border-radius:12px}
+  .pbox .small{display:none}
+  .pbox .bot{margin-top:6px;padding-top:4px}
+  .pbox .bot button{font-size:13px;padding:6px}
+}
 
 /* 스크롤 등장 */
 #bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--pink);z-index:70}
