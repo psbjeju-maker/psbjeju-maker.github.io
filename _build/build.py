@@ -299,8 +299,8 @@ if RECRUIT:
     <a class="btn pk big" href="{RECRUIT["link"]}" target="_blank" rel="noopener">지금 신청하기</a></div>'''
     _chip = '<span class="chip open">모집 중</span>'
 else:
-    _big = '''<div class="recruit" data-rv><span class="rlabel">NOW</span>
-    <h2 class="t">지금은 <em>모집 전</em></h2><p>모집이 열리면 박서방 제주지점·메이커앤하비 인스타에 크게 공지할게요.</p></div>'''
+    _big = '''<div class="recruit" data-rv>
+    <h2 class="t">지금은 <em>모집 전</em></h2><p>모집이 시작되면 박서방 제주지점·메이커앤하비 인스타에 공지해요.</p></div>'''
     _chip = '<span class="chip wait">모집 전</span>'
 def _jc(tag, title, desc, items, chip=True, ask=None):
     li = "".join(f"<li>{x}</li>" for x in items)
