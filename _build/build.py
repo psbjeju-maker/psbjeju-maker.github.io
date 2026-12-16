@@ -100,7 +100,7 @@ _BY = {v["slug"]: v for v in EVENTS}
 _IMG = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "img")
 for _f in sorted(_os.listdir(_IMG)):
     _k = _f.rsplit("_", 1)[0]
-    if _k in _PREFIX and _f.endswith(".webp") and len(_f.rsplit("_", 1)[1]) == 7 and _f.rsplit("_", 1)[1][:2].isdigit():
+    if _k in _PREFIX and _f.endswith(".webp") and len(_f.rsplit("_", 1)[1]) in (7, 8) and _f.rsplit("_", 1)[1][:2].isdigit():
         _v = _BY[_PREFIX[_k]]
         if _f not in _v["photos"]:
             _v["photos"].append(_f)
