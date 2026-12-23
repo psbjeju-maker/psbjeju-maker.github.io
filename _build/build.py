@@ -17,7 +17,7 @@ def thumb(f):
 def gimg(f, up, i, alt=""):
     tf, w, h = thumb(f)
     ld = ' fetchpriority="high"' if i < 4 else (' loading="eager"' if i < 10 else ' loading="lazy"')
-    return f'<img src="{up}img/{tf}" width="{w}" height="{h}" alt="{alt}" decoding="async"{ld}>'
+    return f'<img src="{up}img/{tf}" width="{w}" height="{h}" style="aspect-ratio:{w}/{h}" alt="{alt}" decoding="async"{ld}>'
 
 MH_IG = "https://www.instagram.com/makernhobby/"
 PS_IG = "https://www.instagram.com/psbjeju/"
@@ -294,7 +294,7 @@ albums = "".join(f'''<a class="ev al" href="#{v["slug"]}" data-album="{v["slug"]
   <div class="ph"><img src="img/{thumb(v["img"])[0]}" alt="" loading="lazy"><span class="yr">{e(CAT_NAME[v["cat"]])}</span></div>
   <div class="bd"><h3 class="t">{e(v["title"])}</h3><div class="meta">{e(v["date"])}</div><div class="meta">사진 {len(v["photos"])}장</div><span class="go">사진 보기</span></div></a>''' for v in EVENTS if v["photos"] and v["img"])
 def _alb(v):
-    figs = "".join(f'<figure class="gi" data-full="img/{f}" data-cap="{e(v["title"])}"><img data-src="img/{thumb(f)[0]}" width="{thumb(f)[1]}" height="{thumb(f)[2]}" alt="{e(v["title"])}" decoding="async"></figure>' for f in v["photos"])
+    figs = "".join(f'<figure class="gi" data-full="img/{f}" data-cap="{e(v["title"])}"><img data-src="img/{thumb(f)[0]}" width="{thumb(f)[1]}" height="{thumb(f)[2]}" style="aspect-ratio:{thumb(f)[1]}/{thumb(f)[2]}" alt="{e(v["title"])}" decoding="async"></figure>' for f in v["photos"])
     return f'<div class="alb" data-alb="{v["slug"]}" hidden><div class="alb-h"><button type="button" class="alb-back">← 앨범 목록</button><h2 class="t">{e(v["title"])}</h2><p class="meta">{e(v["date"])} · 사진 {len(v["photos"])}장</p></div><div class="gal">{figs}</div></div>'
 alb_secs = "".join(_alb(v) for v in EVENTS if v["photos"] and v["img"])
 PREF = ""

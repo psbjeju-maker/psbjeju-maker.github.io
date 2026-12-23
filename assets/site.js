@@ -24,7 +24,7 @@
   }
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); $$('[data-n]', e.target).forEach(count); if (e.target.hasAttribute('data-n')) count(e.target); io.unobserve(e.target); } });
-  }, {threshold:.12, rootMargin:'0px 0px -5% 0px'});
+  }, {threshold:0, rootMargin:'0px 0px -5% 0px'});
   $$('[data-rv]').forEach(function(box){
     var kids = box.getAttribute('data-rv') === 'kids' ? [].slice.call(box.children) : [box];
     kids.forEach(function(el, i){ el.classList.add('rv'); el.style.setProperty('--d', (Math.min(i, 8) * .07) + 's'); io.observe(el); });

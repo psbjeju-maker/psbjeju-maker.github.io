@@ -356,7 +356,7 @@ em{font-style:normal}
 
 /* 행사 자리 카드: 연도 숫자 = 옐로 */
 .ev .ph .ty{color:var(--yellow)}.ev .ph .ty small{color:#fff}
-.gi img{aspect-ratio:auto}
+
 
 .alb-h{margin:6px 0 18px}.alb-back{background:#fff;border:0;border-radius:99px;padding:9px 16px;font-weight:800;font-size:14px;color:var(--pink-d);box-shadow:var(--shadow);cursor:pointer;margin-bottom:12px}.alb-h h2{font-size:26px}.al .ph{aspect-ratio:16/10}.gi:not(:has(img[src])){min-height:120px}
 [hidden]{display:none!important}
