@@ -78,7 +78,7 @@ em{font-style:normal}
 .deck .dots i{width:7px;height:7px;border-radius:9px;background:#e7cfdc;transition:width .3s,background .3s}
 .deck .dots i.on{width:22px;background:var(--pink)}
 /* 움직이는 캐릭터: 그림이 먼저 보이고, 준비되면 canvas로 바뀐다 */
-.mascot{position:absolute;left:-14%;bottom:-2%;width:28%;z-index:20;pointer-events:none}
+.mascot{position:absolute;left:-39%;bottom:-2%;width:26%;z-index:20;pointer-events:none}
 .mascot::before{content:"";position:absolute;left:12%;right:16%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(36,22,58,.34),rgba(36,22,58,0))}
 .mascot img{position:relative;width:100%;height:auto}
 .mascot canvas{position:absolute;max-width:none;opacity:0}
