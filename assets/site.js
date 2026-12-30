@@ -98,13 +98,12 @@
     addEventListener('keydown', function(e){ if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
   }
 
-  /* 사진 보내기 팝업 */
+  /* 참여 제한 안내 팝업 */
   var pop = $('.pop');
   if (pop){
-    var KEY = 'mh_pop_hide', today = new Date().toISOString().slice(0, 10);
-    function open(e){ if (e) e.preventDefault(); pop.classList.add('on'); document.body.style.overflow = 'hidden'; }
-    function shut(){ pop.classList.remove('on'); document.body.style.overflow = ''; }
-    $$('[data-pop]').forEach(function(a){ a.addEventListener('click', open); });
+    var KEY = 'mh_rule_hide', today = new Date().toLocaleDateString('sv');
+    function open(){ pop.classList.add('on'); document.body.style.overflow = 'hidden'; $('.pbox', pop).focus({preventScroll:true}); }
+    function shut(){ if (!pop.classList.contains('on')) return; pop.classList.remove('on'); document.body.style.overflow = ''; dispatchEvent(new Event('mh:hello')); }
     $$('[data-close]', pop).forEach(function(b){ b.addEventListener('click', shut); });
     var t = $('[data-today]', pop); if (t) t.addEventListener('click', function(){ try{ localStorage.setItem(KEY, today); }catch(e){} shut(); });
     pop.addEventListener('click', function(e){ if (e.target === pop) shut(); });

@@ -122,6 +122,8 @@ e = html.escape
 import time as _t
 _VER = _t.strftime('%m%d%H%M')
 PREF = ""
+# 움직이는 캐릭터: 화면이 다 뜬 뒤에 불러온다(_공용/캐릭터_라이브/build.py가 만듦)
+LIVE = f'<script>addEventListener("load",function(){{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){{var s=document.createElement("script");s.src="assets/live.js?v={_VER}";document.body.appendChild(s)}}}})</script>'
 def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 메이커앤하비", auto_pop=False):
     depth = path.count("/")
     up = "../" * depth
@@ -150,7 +152,7 @@ def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 �
 <header class="hd"><div class="wrap">
   <a class="brand" href="{up}index.html"><i><img src="{up}img/logo.png" alt=""></i>메이커앤하비</a>
   <nav class="gnb" aria-label="주 메뉴">{gnb}</nav>
-  <a class="cta" href="#" data-pop>사진 보내기</a>
+  <a class="cta" href="{DM}" target="_blank" rel="noopener">사진 보내기</a>
 </div></header>
 <nav class="tab" aria-label="메뉴">{tab}</nav>
 <main id="main">
@@ -158,32 +160,47 @@ def page(path, title, body, desc="제주 코스프레·서브컬처 행사팀 �
 </main>
 <footer class="ft"><div class="wrap">
   <div><img src="{up}img/logo.png" alt="Maker&amp;Hobby"><p>제주 코스프레·서브컬처 행사팀 메이커앤하비</p><p>운영 거점 박서방 제주지점 · 제주시 노형동 월랑로 59, 4층</p></div>
-  <div><h4>메이커앤하비</h4><a href="{MH_IG}" target="_blank" rel="noopener">인스타그램 @makernhobby</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{up}join.html">부스·협업 문의</a></div>
+  <div><h4>메이커앤하비</h4><a href="{MH_IG}" target="_blank" rel="noopener">인스타그램 @makernhobby</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{up}join.html">부스·협업 문의</a><a href="{up}rule.html">행사 참여 제한 안내</a></div>
   <div><h4>박서방 제주지점</h4><a href="{PS_IG}" target="_blank" rel="noopener">인스타그램 @psbjeju</a><a href="{PS_X}" target="_blank" rel="noopener">X @psbjeju</a><a href="{PS_BLOG}" target="_blank" rel="noopener">네이버 블로그</a><a href="tel:064-742-0083">064-742-0083</a></div>
   <div class="cp">© Maker &amp; Hobby · Jeju</div>
 </div></footer>
-{popup(up, auto_pop)}
-<script src="{up}assets/site.js?v={_VER}"></script>
+{popup(up) if auto_pop else ""}
+<script src="{up}assets/site.js?v={_VER}"></script>{LIVE if auto_pop else ""}
 </body>
 </html>'''
 
-def popup(up, auto):
-    return f'''<div class="pop" role="dialog" aria-modal="true" aria-label="사진 보내주세요"{" data-auto" if auto else ""}>
-  <div class="pbox">
+# 참여 제한 안내(2026-12-29 사장님 확정 문구, 시안 9). 특정인 이름·계정은 넣지 않는다.
+RULE_LEAD = "SNS 논란이나 신고, DM 제보 등으로 문제가 제기된 경우 내부 검토 후 행사 참여를 제한할 수 있습니다."
+RULE_WHY = ["성희롱, 원치 않는 신체 접촉", "동의를 받지 않은 도촬 및 불법 촬영", "SNS상 사진 무단 게시", "스토킹 행위", "타인에 대한 협박 및 폭행", "이 외에 타인에게 피해를 주는 행동"]
+_why = "".join(f"<li>{x}</li>" for x in RULE_WHY)
+
+def popup(up):
+    return f'''<div class="pop" role="dialog" aria-modal="true" aria-labelledby="popt" data-auto>
+  <div class="pbox" tabindex="-1">
     <button class="x" type="button" data-close aria-label="닫기">×</button>
-    <div class="ptag">행사 다녀온 사람 손!</div>
-    <h3 class="t">인스타에 <em>같이 자랑</em>해요<br>사진 보내주세요</h3>
-    <p>보내주신 사진, 인스타에 예쁘게 소개할게요</p>
-    <img class="ru" src="{up}img/rudolph.png" alt="">
-    <div class="pcard"><h4>갤러리에만 두면 유죄</h4><ul><li>폼 미친 코스프레 인생샷</li><li>친구들이랑 뛴 오프 인증샷</li><li>텐션 폭발한 무대·랜플 현장</li><li>현장에서 건진 영롱한 굿즈샷</li></ul><p>예쁘게 꾸민 사진도, B컷도 대환영!</p></div>
-    <div class="go">아래 버튼으로 편하게 툭 던져주세요</div>
-    <a class="pbtn insta" href="{DM}" target="_blank" rel="noopener">인스타 DM으로 보내기</a>
-    <a class="pbtn kakao" href="{KAKAO}" target="_blank" rel="noopener">오픈 카톡으로 보내기</a>
-    <a class="pbtn mail" href="mailto:{MAIL}?subject=%ED%96%89%EC%82%AC%20%EC%82%AC%EC%A7%84">메일로 보내기</a>
-    <p class="small">지난 행사 사진도 환영해요. 보내주신 사진은 인스타와 다음 행사 홍보에 쓰여요. 함께 찍힌 다른 분 얼굴은 가리고 올립니다.</p>
+    <h3 class="t" id="popt">행사 참여 제한 안내</h3>
+    <p>{RULE_LEAD.replace("등으로 ", "등으로<br>").replace("검토 후 ", "검토 후<br>")}</p>
+    <ul>{_why}</ul>
+    <a class="pbtn" href="{up}rule.html">전체 내용 보기</a>
     <div class="bot"><button type="button" data-today>오늘 그만 보기</button><button type="button" data-close>닫기</button></div>
   </div>
 </div>'''
+
+rule_pg = f'''
+<section class="ph-head"><div class="wrap">
+  <div class="crumb"><a href="index.html">홈</a> / 안내</div>
+  <h1 class="t">행사 참여 <em class="hl">제한 안내</em></h1>
+  <p class="sub bal">{RULE_LEAD}</p>
+</div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap"><div class="rule">
+  <h2 class="t">대상</h2><p>행사에 참여하는 모든 사람</p>
+  <h2 class="t">참여 제한 사유</h2><ul>{_why}</ul>
+  <p><b>행사장 밖이나 SNS, DM에서의 행동도 검토합니다.</b></p>
+  <p class="soft">촬영 규칙을 몰라 실수한 경우 먼저 안내해 드립니다.</p>
+  <h2 class="t">처리 순서</h2><ol><li>신고·제보 접수</li><li>내부 검토</li><li>참여 제한 여부 결정</li></ol>
+  <p>참여 제한은 당사자에게 따로 안내하지 않습니다. 참여가 제한된 분은 행사 신청과 입장이 거절되며, 입장 후 확인될 경우 퇴장 조치합니다.</p>
+</div></div></section>
+'''
 
 def ev_card(v, up="{up}", lazy=True):
     c = CAT_COLOR[v["cat"]]
@@ -222,7 +239,7 @@ home = f'''
     <p class="lead up" style="--d:.38s">코스프레부터 랜플, 피규어 플리마켓까지.<br>좋아하는 거 같이 즐겨요.</p>
     <div class="acts up" style="--d:.5s"><a class="btn pk" href="events.html">행사 보러 가기</a><a class="btn ln" href="join.html">참여·부스 신청</a></div>
   </div>
-  <div class="deck" aria-label="행사 사진, 누르거나 넘기면 다음 사진">{deck}<div class="dots">{dots}</div><img class="mascot" src="img/mascot.webp" alt=""></div>
+  <div class="deck" aria-label="행사 사진, 누르거나 넘기면 다음 사진">{deck}<div class="dots">{dots}</div><div class="mascot" data-live><img src="img/mascot.webp" width="479" height="1100" alt="메이커앤하비 캐릭터"></div></div>
 </div></section>
 
 <div class="marq" aria-hidden="true"><div>{marq}</div></div>
@@ -240,7 +257,7 @@ home = f'''
     <a class="qt a" href="events.html"><b>행사<br>모아 보기</b><span>2024년부터 지금까지</span></a>
     <a class="qt b" href="gallery.html"><b>사진<br>갤러리</b><span>그날의 현장 그대로</span></a>
     <a class="qt c" href="join.html"><b>부스·무대<br>참여하기</b><span>셀러·코스어·협업</span></a>
-    <a class="qt d" href="#" data-pop><b>내 사진<br>보내기</b><span>인스타에 같이 자랑해요</span></a>
+    <a class="qt d" href="{DM}" target="_blank" rel="noopener"><b>내 사진<br>보내기</b><span>인스타에 같이 자랑해요</span></a>
   </div>
 </div></section>
 
@@ -308,7 +325,7 @@ gallery_pg = f'''
   <div id="albview"><div class="filters" data-for="#albums">{gflt}</div>
   <div class="grid" id="albums">{albums}</div></div>
   {alb_secs}
-  <div class="next" style="margin-top:30px" data-rv><div class="badge">YOUR<b>PIC</b></div><div><h3 class="t">내 사진도 올려 주세요</h3><p>보내 주신 사진은 인스타에 소개해요.</p></div><a class="btn pk" href="#" data-pop>사진 보내기</a></div>
+  <div class="next" style="margin-top:30px" data-rv><div class="badge">YOUR<b>PIC</b></div><div><h3 class="t">내 사진도 올려 주세요</h3><p>보내 주신 사진은 인스타에 소개해요.</p></div><a class="btn pk" href="{DM}" target="_blank" rel="noopener">사진 보내기</a></div>
 </div></section>
 <div class="lb" role="dialog" aria-label="사진 크게 보기"><button class="x" aria-label="닫기">×</button><button class="pv" aria-label="이전">‹</button><img alt=""><button class="nx" aria-label="다음">›</button><p></p></div>
 '''
@@ -351,7 +368,7 @@ join_pg = f'''
       <p class="ask">출석은 신청이 아니라서 누구나 편하게 남기면 돼요.</p></div>
     <div class="at-img"><a href="img/attend_how.webp" target="_blank"><img src="img/attend_how.webp" alt="코스어 출석표 댓글로 출석" loading="lazy"></a><a href="img/attend_santa26.webp" target="_blank"><img src="img/attend_santa26.webp" alt="산타왔수다 2026 코스어 명단 53명" loading="lazy"></a></div>
   </div>
-  <div class="next" style="margin-top:22px" data-rv><div class="badge">PHOTO<b>DM</b></div><div><h3 class="t">행사 사진 보내기</h3><p>찍은 사진을 보내 주시면 인스타에 소개해요.</p></div><a class="btn pk" href="#" data-pop>사진 보내기</a></div>
+  <div class="next" style="margin-top:22px" data-rv><div class="badge">PHOTO<b>DM</b></div><div><h3 class="t">행사 사진 보내기</h3><p>찍은 사진을 보내 주시면 인스타에 소개해요.</p></div><a class="btn pk" href="{DM}" target="_blank" rel="noopener">사진 보내기</a></div>
 </div></section>
 '''
 
@@ -411,7 +428,7 @@ def detail(v, i):
   <div class="dt-body">
     <div class="txt" data-rv><p>{e(v["lead"])}</p><ul class="pts">{pts}</ul>{ph}</div>
     <aside class="side" data-rv><h3 class="t">다음 행사도 같이 가자</h3><p>다음 행사 소식은 박서방 제주지점·메이커앤하비 인스타에 제일 먼저 올라와요.</p>
-      <a class="btn pk" href="{PS_IG}" target="_blank" rel="noopener">박서방 인스타</a><a class="btn ln" href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타</a><a class="btn ln" href="#" data-pop>이 행사 사진 보내기</a></aside>
+      <a class="btn pk" href="{PS_IG}" target="_blank" rel="noopener">박서방 인스타</a><a class="btn ln" href="{MH_IG}" target="_blank" rel="noopener">메이커앤하비 인스타</a><a class="btn ln" href="{DM}" target="_blank" rel="noopener">이 행사 사진 보내기</a></aside>
   </div>
   {pager}
 </div></section>
@@ -426,6 +443,7 @@ w("index.html", page("index.html", "메이커앤하비 · 제주 코스프레·�
 w("events.html", page("events.html", "행사 · 메이커앤하비", events_pg))
 w("gallery.html", page("gallery.html", "갤러리 · 메이커앤하비", gallery_pg))
 w("join.html", page("join.html", "참여하기 · 메이커앤하비", join_pg))
+w("rule.html", page("rule.html", "행사 참여 제한 안내 · 메이커앤하비", rule_pg, desc=RULE_LEAD))
 w("about.html", page("about.html", "소개 · 메이커앤하비", about_pg))
 for i, v in enumerate(EVENTS):
     w(f"events/{v['slug']}.html", page(f"events/{v['slug']}.html", f"{v['title']} · 메이커앤하비", detail(v, i), desc=v["lead"]))
@@ -434,5 +452,5 @@ for v in EVENTS:
     used.update([v["img"]] + v["photos"] + ([v["poster"]] if v.get("poster") else []))
 used.update(f for f, _, _ in GALLERY); used.update(f for f, _ in deck_imgs); used.update(["logo.png", "mascot.webp", "rudolph.png"])
 missing = [f for f in used if f and not os.path.exists("img/" + f)]
-print("pages:", 5 + len(EVENTS), "missing:", missing)
+print("pages:", 6 + len(EVENTS), "missing:", missing)
 print("unused:", sorted(set(os.listdir("img")) - used))
